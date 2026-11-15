@@ -69,6 +69,22 @@
         "type": "github"
       }
     },
+    "omo-herdr-dag": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791182442,
+        "narHash": "sha256-pGHXtROZdx3668FOXqumqt76xYxgYQcFxQMsB1R4Y6E=",
+        "owner": "jc01rho",
+        "repo": "omo-herdr-dag",
+        "rev": "69f90a23bd3e01c39fbf092d56fa7ce984bd478a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jc01rho",
+        "repo": "omo-herdr-dag",
+        "type": "github"
+      }
+    },
     "powerlevel10k": {
       "flake": false,
       "locked": {
@@ -91,6 +107,7 @@
         "home-manager": "home-manager",
         "ista-dotfiles": "ista-dotfiles",
         "nixpkgs": "nixpkgs",
+        "omo-herdr-dag": "omo-herdr-dag",
         "powerlevel10k": "powerlevel10k",
         "zsh-vi-mode": "zsh-vi-mode"
       }

@@ -23,6 +23,10 @@
       url = "github:plexus/chemacs2";
       flake = false;
     };
+    omo-herdr-dag = {
+      url = "github:jc01rho/omo-herdr-dag";
+      flake = false;
+    };
   };
 
   outputs = { nixpkgs, home-manager, ... }@inputs:
@@ -35,6 +39,7 @@
         ./direnv.nix
         ./gpg.nix
         ./herdr.nix
+        ./omo-herdr-dag.nix
         ./idea.nix
         ./zsh.nix
         ./tmux.nix

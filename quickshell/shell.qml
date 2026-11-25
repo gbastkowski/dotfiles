@@ -19,6 +19,9 @@ Variants {
       required property var modelData
       screen: modelData
       readonly property HyprlandMonitor screenMonitor: Hyprland.monitorFor(screen)
+      // Hide the bar on the small side monitor (HDMI-A-1, left of DP-1): it only
+      // held a reduced module set, and the 4K DP-1 bar is the one that matters.
+      visible: !screenMonitor || screenMonitor.name !== "HDMI-A-1"
 
       function cleanTitle(title) {
         if (!title) return ""
@@ -30,11 +33,11 @@ Variants {
         return title
       }
 
-      // Title of the focused window, only shown on the screen it lives on.
+      // Title of the focused window. The bar now renders only on DP-1, so show
+      // the active window even when focus is on the small HDMI-A-1 monitor.
       readonly property string windowTitle: {
         var t = Hyprland.activeToplevel
-        if (!t || !t.workspace || !t.workspace.monitor || !screenMonitor) return ""
-        if (t.workspace.monitor.name !== screenMonitor.name) return ""
+        if (!t) return ""
         return cleanTitle(t.title)
       }
 

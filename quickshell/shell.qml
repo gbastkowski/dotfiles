@@ -5,8 +5,8 @@ import Quickshell.Services.SystemTray
 import QtQuick
 
 // Minimal Hyprland bar: power + workspaces + centered clock, themed to
-// match the waybar style.css (Catppuccin-mocha-ish: cream text, amber
-// accents, translucent dark background).
+// match the waybar style.css (gb-brand: cream text, green selection,
+// amber attention, warm dark surface).
 
 Variants {
   id: root
@@ -53,7 +53,7 @@ Variants {
       }
 
       implicitHeight: 40
-      color: Qt.rgba(51 / 255, 51 / 255, 63 / 255, 0.55)
+      color: Qt.rgba(44 / 255, 46 / 255, 43 / 255, 1.0)
 
       // Far left: power menu button (matches waybar `custom/shutdown`).
       Rectangle {
@@ -66,7 +66,7 @@ Variants {
         height: 28
         width: powerIcon.implicitWidth + 28 // waybar padding: 0 14px
         radius: 10
-        color: powerMouse.containsMouse ? "#e0aa56" : "transparent"
+        color: powerMouse.containsMouse ? "#f0ad5a" : "transparent"
 
         Behavior on color {
           ColorAnimation { duration: 120 }
@@ -76,7 +76,7 @@ Variants {
           id: powerIcon
           anchors.centerIn: parent
           text: "\uf011" //  nerd font power symbol
-          color: powerMouse.containsMouse ? "#161411" : "#efe3c8"
+          color: powerMouse.containsMouse ? "#161411" : "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
           font.weight: Font.Bold
@@ -121,25 +121,18 @@ Variants {
             implicitWidth: label.implicitWidth + 20 // horizontal padding
 
             // waybar: idle = transparent bg + #d8d0bf text;
-            // active = amber gradient (#f0c674 -> #d89a43) + #161411 text;
+            // active = #60d468 bg + #161411 text;
             // urgent = #c65d4a bg + #fff5f0 text;
-            // hover = #e0aa56 bg + #161411 text.
+            // hover = #f0ad5a bg + #161411 text.
             property bool active: modelData.active
             property bool urgent: modelData.urgent
             property bool hovered: mouseArea.containsMouse
 
-            gradient: active ? activeGradient : null
-            color: urgent ? "#c65d4a" : (hovered ? "#e0aa56" : "transparent")
+            gradient: null
+            color: active ? "#60d468" : (urgent ? "#c65d4a" : (hovered ? "#f0ad5a" : "transparent"))
 
             Behavior on color {
               ColorAnimation { duration: 120 }
-            }
-
-            Gradient {
-              id: activeGradient
-              orientation: Gradient.Vertical
-              GradientStop { position: 0.0; color: "#f0c674" }
-              GradientStop { position: 1.0; color: "#d89a43" }
             }
 
             Text {
@@ -176,7 +169,7 @@ Variants {
           verticalCenter: parent.verticalCenter
         }
         text: windowTitle
-        color: "#ffcf79"
+        color: "#f3efe5"
         font.family: "Ubuntu Nerd Font"
         font.pixelSize: 20
         font.bold: true
@@ -198,7 +191,7 @@ Variants {
         Text {
           id: clock
           text: "\uf017  --:-- | --/--"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
           font.bold: true
@@ -222,7 +215,7 @@ Variants {
         Text {
           id: weatherLabel
           text: "\uf0c2  --"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
           font.bold: true
@@ -271,12 +264,12 @@ Variants {
         anchor.window: bar
         anchor.rect.x: weatherLabel.mapToItem(null, 0, 0).x
         anchor.rect.y: bar.height + 4
-        color: Qt.rgba(31 / 255, 31 / 255, 40 / 255, 0.95)
+        color: Qt.rgba(44 / 255, 46 / 255, 43 / 255, 1.0)
 
         Text {
           id: weatherTooltipText
           text: ""
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 14
           padding: 10
@@ -297,7 +290,7 @@ Variants {
         Text {
           id: monitorToggle
           text: "\uf108"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
 
@@ -312,7 +305,7 @@ Variants {
         Text {
           id: netLabel
           text: "\uf0ac"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
         }
@@ -320,7 +313,7 @@ Variants {
         Text {
           id: bluetoothLabel
           text: "󰂲"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
 
@@ -335,7 +328,7 @@ Variants {
         Text {
           id: volumeLabel
           text: "\uf028"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
 
@@ -359,7 +352,7 @@ Variants {
         Text {
           id: diskLabel
           text: "󰋊 --"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
         }
@@ -367,7 +360,7 @@ Variants {
         Text {
           id: loadLabel
           text: "\uf080 --"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
         }
@@ -375,7 +368,7 @@ Variants {
         Text {
           id: tempLabel
           text: "\uf2c9 --"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
         }
@@ -383,7 +376,7 @@ Variants {
         Text {
           id: cpuLabel
           text: "\uf2db --"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
         }
@@ -391,7 +384,7 @@ Variants {
         Text {
           id: memLabel
           text: "󰍛 --"
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 20
         }
@@ -458,12 +451,12 @@ Variants {
         anchor.window: bar
         anchor.rect.x: bluetoothLabel.mapToItem(null, 0, 0).x
         anchor.rect.y: bar.height + 4
-        color: Qt.rgba(31 / 255, 31 / 255, 40 / 255, 0.95)
+        color: Qt.rgba(44 / 255, 46 / 255, 43 / 255, 1.0)
 
         Text {
           id: bluetoothTipText
           text: ""
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 14
           padding: 10
@@ -502,12 +495,12 @@ Variants {
         anchor.window: bar
         anchor.rect.x: volumeLabel.mapToItem(null, 0, 0).x
         anchor.rect.y: bar.height + 4
-        color: Qt.rgba(31 / 255, 31 / 255, 40 / 255, 0.95)
+        color: Qt.rgba(44 / 255, 46 / 255, 43 / 255, 1.0)
 
         Text {
           id: volumeTipText
           text: ""
-          color: "#f4e7c2"
+          color: "#f3efe5"
           font.family: "Ubuntu Nerd Font"
           font.pixelSize: 14
           padding: 10

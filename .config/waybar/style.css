@@ -1,3 +1,4 @@
+/* GB brand palette — follows gb-brand design tokens (assets/tokens.json). */
 * {
   border: none;
   border-radius: 0;
@@ -8,13 +9,13 @@
 }
 
 window#waybar {
-  background: rgba(51, 51, 63, 0.55);
-  color: #f3efe5;
+  background: #2c2e2b;   /* surface */
+  color: #f3efe5;        /* text */
 }
 
 tooltip {
-  background: rgba(51, 51, 63, 0.55);
-  border: 1px solid rgba(224, 170, 86, 0.45);
+  background: #2c2e2b;   /* surface */
+  border: 1px solid #514b44; /* border */
   border-radius: 14px;
   color: #f3efe5;
 }
@@ -51,23 +52,23 @@ tooltip {
   padding: 0 10px;
   margin: 4px 3px;
   border-radius: 10px;
-  color: #d8d0bf;
+  color: #d8d0bf;        /* muted */
   background: transparent;
 }
 
 #workspaces button:hover {
-  color: #161411;
-  background: #e0aa56;
+  color: #161411;        /* on-accent */
+  background: #f0ad5a;   /* accent-highlight */
 }
 
 #workspaces button.active {
-  color: #161411;
-  background: linear-gradient(180deg, #f0c674 0%, #d89a43 100%);
+  color: #161411;        /* on-accent */
+  background: #60d468;   /* accent (selection) */
 }
 
 #workspaces button.urgent {
   color: #fff5f0;
-  background: #c65d4a;
+  background: #c65d4a;   /* error-base */
 }
 
 .modules-left,
@@ -78,34 +79,34 @@ tooltip {
 
 #window {
   min-width: 240px;
-  color: #ffcf79;
+  color: #f3efe5;        /* text */
 }
 
 #clock {
-  color: #f4e7c2;
+  color: #f3efe5;
 }
 
 #custom-weather {
-  color: #f4e7c2;
+  color: #f3efe5;
 }
 
 #custom-emacs-task {
-  color: #ffb044;
+  color: #b1c8d1;        /* info (running) */
   font-weight: 700;
 }
 
 #custom-shutdown {
-  color: #efe3c8;
+  color: #f3efe5;
   padding: 0 14px;
 }
 
 #custom-shutdown:hover {
   color: #161411;
-  background: #e0aa56;
+  background: #f0ad5a;   /* accent-highlight */
 }
 
 #custom-emacs-task.expired {
-  color: #ff6064;
+  color: #f0c674;        /* attention */
 }
 
 #custom-emacs-task.hidden {
@@ -123,21 +124,21 @@ tooltip {
 #temperature,
 #cpu,
 #memory {
-  color: #efe3c8;
+  color: #d8d0bf;        /* muted */
 }
 
 #temperature.critical {
-  color: #cf8e7a;
+  color: #ed9885;        /* error */
 }
 
 #disk.warning,
 #memory.warning {
-  color: #e0aa56;
+  color: #f0c674;        /* attention */
 }
 
 #disk.critical,
 #memory.critical {
-  color: #c65d4a;
+  color: #ed9885;        /* error */
 }
 
 #load,
@@ -155,12 +156,15 @@ tooltip {
 }
 
 #idle_inhibitor.activated {
-  color: #66b044;
+  color: #62b86a;        /* success */
 }
 
-#network.disconnected,
+#network.disconnected {
+  color: #f0c674;        /* attention */
+}
+
 #custom-volume.muted {
-  color: #cf8e7a;
+  color: #d8d0bf;        /* muted */
 }
 
 #custom-bluetooth {
@@ -170,11 +174,11 @@ tooltip {
 }
 
 #custom-bluetooth.connected {
-  color: #66b044;
+  color: #62b86a;        /* success */
 }
 
 #custom-bluetooth.disabled {
-  color: #5a5a6a;
+  color: #514b44;        /* border */
 }
 
 #network {

@@ -1,0 +1,23 @@
+{
+  "name": "@gbastkowski/gb-brand",
+  "version": "0.2.0",
+  "description": "Gunnar Bastkowski's personal brand system: DTCG-style design tokens, CSS, and platform guidance for branded UI across web, Android, desktop, presentations, and documents. Ships as an OpenCode/Agent skill.",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "Gunnar Bastkowski"
+  },
+  "keywords": [
+    "opencode",
+    "skill",
+    "agent-skill",
+    "design-tokens",
+    "brand",
+    "design-system"
+  ],
+  "files": [
+    "SKILL.md",
+    "references/",
+    "assets/"
+  ]
+}

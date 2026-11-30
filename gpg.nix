@@ -1,10 +1,11 @@
 { pkgs, lib, ... }:
 let
-  # Pick the pinentry backend at runtime: GUI (Qt) when a display is available,
-  # terminal (curses) otherwise (SSH / headless / raw TTY). gpg-agent's
-  # environment is fixed at startup, so this just inspects the display variables
-  # it inherited. `grab` + the hyprland `stayfocused-pinentry` windowrule assume
-  # the graphical path.
+  # Pick the pinentry backend at runtime:
+  #  - GUI (Qt) when a display is available,
+  #  - terminal (curses) otherwise (SSH / headless / raw TTY).
+  #
+  # gpg-agent's environment is fixed at startup, so this just inspects the display variables it inherited.
+  # `grab` + the hyprland `stayfocused-pinentry` windowrule assume the graphical path.
   pinentryProgram = pkgs.writeShellScript "pinentry" ''
     if [ -n "''${WAYLAND_DISPLAY:-}" ] || [ -n "''${DISPLAY:-}" ]; then
       exec ${pkgs.pinentry-qt}/bin/pinentry "$@"
@@ -13,10 +14,13 @@ let
     fi
   '';
 
-  # Seed gpg-agent's passphrase cache at login with the GitLab SSH key
-  # passphrase, read from the GNOME login keyring. Store it once with:
+  # Seed gpg-agent's passphrase cache at login with the GitLab SSH key passphrase,
+  # read from the GNOME login keyring.
+  # 
+  # Store it once with:
   #   secret-tool store --label='SSH passphrase: gitlab' \
   #     service ssh-passphrase account gitlab
+  # 
   # The keyring auto-unlocks at login via PAM, so this runs non-interactively.
   presetSshKey = pkgs.writeShellScript "gpg-preset-ssh-key" ''
     keygrip="24037899069D1AF3B7E8C55AF71D82C08A71069F"

@@ -104,8 +104,8 @@ if command -v npm >/dev/null 2>&1; then
 	step npm update -g tweakcc
 	step npm update -g @fission-ai/openspec
 	step npm update -g omo-ai
-	# gb-brand skill is packaged as @gbastkowski/gb-brand; update it once
-	# published. Keep the version in package.json, SKILL.md, and tokens.json in sync.
+	# gb-brand skill is packaged as @gbastkowski/gb-brand; update it once published.
+    # Keep the version in package.json, SKILL.md, and tokens.json in sync.
 	if npm view @gbastkowski/gb-brand version >/dev/null 2>&1; then
 		if npm ls -g @gbastkowski/gb-brand >/dev/null 2>&1; then
 			step npm update -g @gbastkowski/gb-brand

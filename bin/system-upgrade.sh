@@ -104,16 +104,25 @@ if command -v npm >/dev/null 2>&1; then
 	step npm update -g tweakcc
 	step npm update -g @fission-ai/openspec
 	step npm update -g omo-ai
-	# gb-brand skill is packaged as @gbastkowski/gb-brand; update it once published.
-    # Keep the version in package.json, SKILL.md, and tokens.json in sync.
-	if npm view @gbastkowski/gb-brand version >/dev/null 2>&1; then
-		if npm ls -g @gbastkowski/gb-brand >/dev/null 2>&1; then
-			step npm update -g @gbastkowski/gb-brand
-		else
-			echo "skipping @gbastkowski/gb-brand update (not installed globally)"
+	# gb-brand is installed from the private design-system repo
+	# (git+ssh://git@github.com/gbastkowski/design-system.git#<tag>). Reinstall
+	# when a newer tag exists, then re-point the OpenCode skill symlink.
+	if command -v git >/dev/null 2>&1; then
+		gb_latest="$(git ls-remote --tags --refs --sort=-v:refname git@github.com:gbastkowski/design-system.git 2>/dev/null | sed -n 's#.*refs/tags/##p' | grep -E '^v[0-9][0-9.]*' | head -n1)"
+		gb_installed="$(npm ls -g @gbastkowski/gb-brand --json 2>/dev/null | jq -r '.dependencies["@gbastkowski/gb-brand"].version // empty')"
+		if [ -n "$gb_latest" ] && [ "$gb_installed" != "${gb_latest#v}" ]; then
+			step npm install -g "git+ssh://git@github.com/gbastkowski/design-system.git#$gb_latest"
 		fi
-	else
-		echo "skipping @gbastkowski/gb-brand update (not published)"
+		gb_src="$(npm root -g)/@gbastkowski/gb-brand/skills/gb-brand"
+		gb_dst="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills/gb-brand"
+		if [ -d "$gb_src" ]; then
+			if [ -e "$gb_dst" ] && [ ! -L "$gb_dst" ]; then
+				echo "skipping gb-brand skill link (existing directory: $gb_dst)"
+			else
+				mkdir -p "$(dirname "$gb_dst")"
+				ln -sfn "$gb_src" "$gb_dst"
+			fi
+		fi
 	fi
 	echo
 fi

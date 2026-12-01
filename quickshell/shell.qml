@@ -1,14 +1,17 @@
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import Quickshell.Wayland
 import Quickshell.Services.SystemTray
 import QtQuick
+import QtQuick.Shapes
 
 // Minimal Hyprland bar: power + workspaces + centered clock, themed to
 // match the waybar style.css (gb-brand: cream text, green selection,
 // amber attention, warm dark surface).
 
-Variants {
+Scope {
+  Variants {
   id: root
 
   model: Quickshell.screens
@@ -117,29 +120,70 @@ Variants {
               return screenMonitor && screenMonitor.focused
             }
             height: 28
-            radius: 10
+            radius: 1
             implicitWidth: label.implicitWidth + 20 // horizontal padding
 
-            // waybar: idle = transparent bg + #d8d0bf text;
-            // active = #60d468 bg + #161411 text;
-            // urgent = #c65d4a bg + #fff5f0 text;
-            // hover = #f0ad5a bg + #161411 text.
             property bool active: modelData.active
             property bool urgent: modelData.urgent
             property bool hovered: mouseArea.containsMouse
 
-            gradient: null
-            color: active ? "#60d468" : (urgent ? "#c65d4a" : (hovered ? "#f0ad5a" : "transparent"))
+            // Same frame language as the window switcher: the active workspace gets
+            // the diagonal ff3d00 frame; inactive workspaces a subtle #514b44 frame.
+            color: urgent ? "#c65d4a" : (hovered ? Qt.rgba(224 / 255, 170 / 255, 86 / 255, 0.20) : "transparent")
 
             Behavior on color {
               ColorAnimation { duration: 120 }
+            }
+
+            Shape {
+              id: wsFrame
+              anchors.fill: parent
+              visible: active
+
+              ShapePath {
+                fillRule: ShapePath.OddEvenFill
+                strokeWidth: 0
+
+                fillGradient: LinearGradient {
+                  x1: 0
+                  y1: 0
+                  x2: wsFrame.width
+                  y2: wsFrame.height
+                  GradientStop { position: 0.0; color: "#ff3d00" }
+                  GradientStop { position: 0.33; color: Qt.rgba(255 / 255, 61 / 255, 0 / 255, 0.2) }
+                  GradientStop { position: 0.66; color: Qt.rgba(255 / 255, 61 / 255, 0 / 255, 0.2) }
+                  GradientStop { position: 1.0; color: "#ff3d00" }
+                }
+
+                startX: 0
+                startY: 0
+                PathLine { x: wsFrame.width; y: 0 }
+                PathLine { x: wsFrame.width; y: wsFrame.height }
+                PathLine { x: 0; y: wsFrame.height }
+                PathLine { x: 0; y: 0 }
+
+                PathMove { x: 2; y: 2 }
+                PathLine { x: wsFrame.width - 2; y: 2 }
+                PathLine { x: wsFrame.width - 2; y: wsFrame.height - 2 }
+                PathLine { x: 2; y: wsFrame.height - 2 }
+                PathLine { x: 2; y: 2 }
+              }
+            }
+
+            Rectangle {
+              anchors.fill: parent
+              visible: !active && !urgent
+              color: "transparent"
+              border.width: 1
+              border.color: "#514b44"
+              radius: 1
             }
 
             Text {
               id: label
               anchors.centerIn: parent
               text: modelData.name === "special:magic" ? "M" : modelData.name
-              color: active || hovered ? "#161411" : (urgent ? "#fff5f0" : "#d8d0bf")
+              color: urgent ? "#fff5f0" : "#f3efe5"
               font.family: "Ubuntu Nerd Font"
               font.pixelSize: 20
               font.bold: true
@@ -557,5 +601,225 @@ Variants {
         }
       }
     }
+  }
+}
+
+  // ── macOS-style window switcher (Super+Tab) ──────────────────────────────
+  PanelWindow {
+    id: switcher
+
+    readonly property var targetScreen: {
+      // Always show on the largest (4K) monitor, regardless of which has focus.
+      var list = Quickshell.screens;
+      var best = null;
+      for (var i = 0; i < list.length; i++) {
+        if (!best || (list[i].width * list[i].height) > (best.width * best.height))
+          best = list[i];
+      }
+      return best;
+    }
+
+    screen: targetScreen
+    anchors { top: true; bottom: true; left: true; right: true }
+    color: "transparent"
+    visible: false
+    focusable: true
+    exclusionMode: ExclusionMode.Ignore
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+
+    property bool active: false
+    property int selected: 0
+    property var wins: []
+
+    function iconFor(cls) {
+      if (!cls) return "";
+      var e = DesktopEntries.byId(cls);
+      if (!e) e = DesktopEntries.heuristicLookup(cls);
+      if (e && e.icon) return Quickshell.iconPath(e.icon, true);
+      return "";
+    }
+
+    function rebuild() {
+      var out = [];
+      var vals = Hyprland.toplevels.values || [];
+      for (var i = 0; i < vals.length; i++) {
+        var t = vals[i];
+        if (!t) continue;
+        var ws = t.workspace;
+        var wsname = ws && ws.name ? ws.name : "";
+        if (wsname.indexOf("special:") === 0) continue;
+        var ipc = t.lastIpcObject || {};
+        out.push({
+          address: t.address || "",
+          title: t.title || ipc.class || "window",
+          cls: ipc.class || "",
+          focusId: (typeof ipc.focusHistoryID === "number" ? ipc.focusHistoryID : 9999)
+        });
+      }
+      out.sort(function(a, b) { return a.focusId - b.focusId; });
+      wins = out;
+    }
+
+    function showSwitcher() {
+      rebuild();
+      if (wins.length === 0) return;
+      selected = wins.length > 1 ? 1 : 0;
+      active = true;
+      visible = true;
+      keySink.forceActiveFocus();
+    }
+
+    function next() {
+      if (!active) { showSwitcher(); return; }
+      if (wins.length) selected = (selected + 1) % wins.length;
+    }
+    function prev() {
+      if (!active) { showSwitcher(); return; }
+      if (wins.length) selected = (selected - 1 + wins.length) % wins.length;
+    }
+
+    function commit() {
+      if (!active) return;
+      var w = wins[selected];
+      active = false;
+      if (w && w.address)
+        Quickshell.execDetached(["hyprctl", "dispatch", "focuswindow", "address:0x" + w.address]);
+      visible = false;
+    }
+    function cancel() { active = false; visible = false; }
+
+
+    Item {
+      id: keySink
+      anchors.fill: parent
+      focus: true
+
+      Keys.onPressed: function (event) {
+        if (!switcher.active) return;
+        if (event.key === Qt.Key_Tab) { switcher.next(); event.accepted = true; }
+        else if (event.key === Qt.Key_Backtab) { switcher.prev(); event.accepted = true; }
+        else if (event.key === Qt.Key_Escape) { switcher.cancel(); event.accepted = true; }
+        else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) { switcher.commit(); event.accepted = true; }
+        else if (event.key >= Qt.Key_1 && event.key <= Qt.Key_6) {
+          var idx = event.key - Qt.Key_1;
+          if (idx < switcher.wins.length) { switcher.selected = idx; switcher.commit(); }
+          event.accepted = true;
+        }
+      }
+      Keys.onReleased: function (event) {
+        if (!switcher.active) return;
+        if (event.key === Qt.Key_Super_L || event.key === Qt.Key_Super_R || event.key === Qt.Key_Meta) {
+          switcher.commit();
+          event.accepted = true;
+        }
+      }
+
+      Rectangle { anchors.fill: parent; color: Qt.rgba(0, 0, 0, 0.45) }
+
+      Row {
+        anchors.centerIn: parent
+        spacing: 20
+        Repeater {
+          model: switcher.wins
+          delegate: Rectangle {
+            required property var modelData
+            required property int index
+            width: 340
+            height: 240
+            radius: 1
+            color: "transparent"
+
+            // Active frame: diagonal top-left -> bottom-right ff3d00 gradient
+            // (same colours as the Hyprland active border, 2px)
+            Shape {
+              id: frame
+              anchors.fill: parent
+              visible: index === switcher.selected
+
+              ShapePath {
+                fillRule: ShapePath.OddEvenFill
+                strokeWidth: 0
+
+                fillGradient: LinearGradient {
+                  x1: 0
+                  y1: 0
+                  x2: frame.width
+                  y2: frame.height
+                  GradientStop { position: 0.0; color: "#ff3d00" }
+                  GradientStop { position: 0.33; color: Qt.rgba(255 / 255, 61 / 255, 0 / 255, 0.2) }
+                  GradientStop { position: 0.66; color: Qt.rgba(255 / 255, 61 / 255, 0 / 255, 0.2) }
+                  GradientStop { position: 1.0; color: "#ff3d00" }
+                }
+
+                startX: 0
+                startY: 0
+                PathLine { x: frame.width; y: 0 }
+                PathLine { x: frame.width; y: frame.height }
+                PathLine { x: 0; y: frame.height }
+                PathLine { x: 0; y: 0 }
+
+                PathMove { x: 2; y: 2 }
+                PathLine { x: frame.width - 2; y: 2 }
+                PathLine { x: frame.width - 2; y: frame.height - 2 }
+                PathLine { x: 2; y: frame.height - 2 }
+                PathLine { x: 2; y: 2 }
+              }
+            }
+
+            // Inactive frame
+            Rectangle {
+              anchors.fill: parent
+              visible: index !== switcher.selected
+              color: "transparent"
+              border.width: 2
+              border.color: "#514b44"
+              radius: 1
+            }
+
+            Rectangle {
+              anchors.fill: parent
+              anchors.margins: 2
+              radius: 1
+              color: Qt.rgba(44 / 255, 46 / 255, 43 / 255, 0.97)
+            }
+
+            Image {
+              anchors.horizontalCenter: parent.horizontalCenter
+              y: 38
+              width: 90
+              height: 90
+              source: switcher.iconFor(modelData.cls)
+              visible: source !== ""
+              smooth: true
+            }
+
+            Text {
+              anchors.horizontalCenter: parent.horizontalCenter
+              y: 142
+              width: parent.width - 36
+              text: modelData.title
+              color: "#f3efe5"
+              font.family: "Ubuntu Nerd Font"
+              font.pixelSize: 24
+              font.bold: true
+              horizontalAlignment: Text.AlignHCenter
+              elide: Text.ElideRight
+              maximumLineCount: 2
+              wrapMode: Text.Wrap
+            }
+          }
+        }
+      }
+    }
+  }
+
+  IpcHandler {
+    target: "switcher"
+    function toggle(): void { if (switcher.active) switcher.next(); else switcher.showSwitcher(); }
+    function next(): void { switcher.next(); }
+    function prev(): void { switcher.prev(); }
+    function commit(): void { switcher.commit(); }
+    function cancel(): void { switcher.cancel(); }
   }
 }

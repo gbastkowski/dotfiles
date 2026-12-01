@@ -61,6 +61,9 @@ reload_config = "prefix+shift+r"
 help          = "prefix+?"
 
 [ui]
+# Match Hyprland's focused window border.
+accent = "#ff3d00"
+
 # Tab row below the panes.
 tab_bar_position = "bottom"
 

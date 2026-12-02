@@ -51,6 +51,18 @@
           "MCP_PROXY_HOST": "akiko"
         }
       },
+      "qgis": {
+        "type": "local",
+        "protocol": "2026-07-28",
+        "command": [
+          "uvx",
+          "--refresh-package",
+          "qgis-mcp",
+          "--from",
+          "https://github.com/nkarasiak/qgis-mcp/archive/refs/heads/main.zip",
+          "qgis-mcp-server"
+        ]
+      },
       "firefox": {
         "type": "local",
         "command": [

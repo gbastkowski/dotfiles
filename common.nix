@@ -18,4 +18,8 @@
   home.file.".android-env".source = ./home/.android-env;
   home.file.".uniteai.yml".source = ./home/.uniteai.yml;
 
+  xdg.configFile."bat/config".text = ''
+    --style=numbers,changes,snip
+  '';
+
 }

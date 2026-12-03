@@ -36,6 +36,17 @@
         "type": "remote",
         "url": "https://gitlab.com/api/v4/mcp"
       },
+      "gcloud": {
+        "type": "local",
+        "protocol": "legacy",
+        "command": [
+          "npx",
+          "-y",
+          "@google-cloud/gcloud-mcp@0.5.3",
+          "--config",
+          "{env:HOME}/.config/opencode/gcloud-mcp.json"
+        ]
+      },
       "intellij": {
         "type": "remote",
         "url": "http://127.0.0.1:64342/stream"

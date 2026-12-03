@@ -1,0 +1,13 @@
+{
+  "allow": [
+    "projects list",
+    "projects describe",
+    "logging read",
+    "run services list",
+    "run services describe",
+    "compute instances list",
+    "compute instances describe",
+    "container clusters list",
+    "container clusters describe"
+  ]
+}

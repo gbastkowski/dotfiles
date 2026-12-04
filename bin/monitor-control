@@ -13,8 +13,10 @@ set -euo pipefail
 MFG="BOE"
 MODEL="J560T09"
 HYPR_OUTPUT="HDMI-A-1"
-# Rule Hyprland uses to (re-)enable the output: mode,position,scale.
-HYPR_ON_RULE="preferred,-2560x560,1"
+# Mode/position/scale Hyprland uses to (re-)enable the output.
+HYPR_ON_MODE="preferred"
+HYPR_ON_POS="-2560x560"
+HYPR_ON_SCALE="1"
 
 usage() {
   echo "Usage: monitor-control <on|off|toggle|status>" >&2
@@ -38,11 +40,11 @@ is_on() {
 
 power_on() {
   ddcutil setvcp D6 0x01 --mfg "$MFG" --model "$MODEL"
-  hyprctl_if_running keyword monitor "${HYPR_OUTPUT},${HYPR_ON_RULE}"
+  hyprctl_if_running eval "hl.monitor({ output = '${HYPR_OUTPUT}', mode = '${HYPR_ON_MODE}', position = '${HYPR_ON_POS}', scale = '${HYPR_ON_SCALE}' })"
 }
 
 power_off() {
-  hyprctl_if_running keyword monitor "${HYPR_OUTPUT},disable"
+  hyprctl_if_running eval "hl.monitor({ output = '${HYPR_OUTPUT}', disabled = true })"
   ddcutil setvcp D6 0x05 --mfg "$MFG" --model "$MODEL"
 }
 

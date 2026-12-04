@@ -291,6 +291,65 @@ from https://www.emacswiki.org/emacs/CopyingWholeLines
 (use-package! plantuml-mode)
 #+end_src
 
+** Kotlin
+#+begin_src emacs-lisp
+(after! lsp-mode
+  (defun +kotlin-lsp-library-uri (uri)
+    "Resolve JetBrains Kotlin LSP's library URI to a cached source file."
+    (let* ((cache (expand-file-name (concat "kotlin-lsp/" (secure-hash 'sha256 uri))
+                                    doom-cache-dir))
+           (cached (car (and (file-directory-p cache)
+                             (directory-files cache t "\\`[^.]" t)))))
+      (or cached
+          (save-match-data
+            (let* ((jar (string-match "\\`jar:\\(?:file:\\)?\\(/.+\\)!/\\(.+\\)\\'" uri))
+                   (archive (and jar (decode-coding-string
+                                      (url-unhex-string (match-string 1 uri)) 'utf-8)))
+                   (entry (and jar (decode-coding-string
+                                    (url-unhex-string (match-string 2 uri)) 'utf-8)))
+                   (name (file-name-nondirectory (or entry uri)))
+                   (default-directory temporary-file-directory))
+              (with-temp-buffer
+                (if (and entry (not (string-suffix-p ".class" entry)))
+                    ;; Stream only this entry; never extract archive paths to disk.
+                    (unless (and (file-name-absolute-p archive)
+                                 (not (file-remote-p archive))
+                                 (file-readable-p archive)
+                                 (not (string-prefix-p "-" entry))
+                                 (equal 0 (process-file "unzip" nil t nil "-p" archive entry)))
+                      (user-error "Could not read Kotlin library source: %s" uri))
+                  (let ((workspace (lsp-find-workspace 'jetbrains-kotlin-ls nil)))
+                    (unless workspace (user-error "JetBrains Kotlin LSP is not running"))
+                    (let* ((result (with-lsp-workspace workspace
+                                     (lsp-request "workspace/executeCommand"
+                                                  (list :command "decompile"
+                                                        :arguments (vector uri)))))
+                           (code (lsp-get result :code))
+                           (ext (if (equal (lsp-get result :language) "kotlin") "kt" "java")))
+                      (unless (stringp code) (user-error "No library source for %s" uri))
+                      (setq name (concat (file-name-sans-extension name) "." ext))
+                      (insert code))))
+                (when (or (member name '("" "." "..")) (string-match-p "[/\\\\]" name))
+                  (user-error "Invalid Kotlin library source name: %s" name))
+                (make-directory cache t)
+                (let ((file (concat (file-name-as-directory cache) name)))
+                  (write-region nil nil file nil 'silent)
+                  file)))))))
+
+  (lsp-register-client
+   (make-lsp-client
+    :new-connection (lsp-stdio-connection
+                     '("kotlin-lsp" "--stdio")
+                     (lambda () (and (executable-find "kotlin-lsp")
+                                     (executable-find "unzip"))))
+    :major-modes '(kotlin-mode kotlin-ts-mode)
+    ;; Prefer JetBrains when available; leave fwcd registered as a fallback.
+    :priority 0
+    :server-id 'jetbrains-kotlin-ls
+    :uri-handlers (lsp-ht ("jar" #'+kotlin-lsp-library-uri)
+                          ("jrt" #'+kotlin-lsp-library-uri)))))
+#+end_src
+
 ** Scala
 *** Settings
 **** General

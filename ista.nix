@@ -58,6 +58,12 @@
   # Ista-specific OpenAI-only opencode config (override common)
   programs.opencode.settings = lib.mkForce (builtins.fromJSON (builtins.readFile ./opencode/opencode-ista.json));
   xdg.configFile."opencode/gcloud-mcp.json".source = ./opencode/gcloud-mcp.json;
+
+  # Keep the Firebase MCP project independent of the current checkout.
+  home.file.".config/opencode/firebase-development/firebase.json".text = "{}";
+  home.file.".config/opencode/firebase-development/.firebaserc".text = builtins.toJSON {
+    projects.default = "ista-express-development";
+  };
   home.file.".omo/omo.jsonc".source = lib.mkForce ./opencode/omo-ista.jsonc;
 
   # Native's interactive TUI uses settings.json, not model_profile.

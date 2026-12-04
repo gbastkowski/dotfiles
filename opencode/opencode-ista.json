@@ -47,6 +47,17 @@
           "{env:HOME}/.config/opencode/gcloud-mcp.json"
         ]
       },
+      "firebase": {
+        "type": "local",
+        "protocol": "legacy",
+        "command": [
+          "sh",
+          "-c",
+          "export PATH=\"$HOME/.nix-profile/bin:$PATH\"; exec npx -y firebase-tools@latest mcp --dir \"$1\" --only firestore --tools firestore_get_document,firestore_list_documents,firestore_list_collections,firestore_query_collection",
+          "firebase-mcp",
+          "{env:HOME}/.config/opencode/firebase-development"
+        ]
+      },
       "intellij": {
         "type": "remote",
         "url": "http://127.0.0.1:64342/stream"

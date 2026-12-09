@@ -13,4 +13,7 @@ case "$host" in
   *) echo "unknown host: $host; set DOTFILES_HOSTNAME"; exit 1 ;;
 esac
 
-exec home-manager switch -b backup --flake "${DOTFILES}#${target}" "$@"
+# Apps can replace managed links with writable files between switches.
+# Give each switch its own backup suffix so prior backups stay intact.
+backup_extension="backup-$(date -u +%Y%m%dT%H%M%SZ)-$$"
+exec home-manager switch -b "$backup_extension" --flake "${DOTFILES}#${target}" "$@"

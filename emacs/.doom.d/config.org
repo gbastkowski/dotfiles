@@ -520,21 +520,6 @@ accept completion from copilot and fallback to company
               ("C-<tab>" . 'copilot-accept-completion-by-word)))
 +end_src
 
-** OpenAI
-*** Settings
-#+begin_src emacs-lisp
-(setq! openai-playground-completion-api   "https://api.openai.com/v1/chat/completions"
-       openai-playground-completion-model "gpt-4o-mini"
-       openai-playground-key              (password-store-get "private/openai/emacs-api-key")
-       openai-playground-project          (password-store-get "private/openai/default-project-id")
-       openai-playground-org              (password-store-get "private/openai/default-org-id"))
-
-#+end_src
-*** Functions
-#+begin_src emacs-lisp
-(use-package! openai-playground)
-#+end_src
-
 * Tmux
 Uses the Doom =:tools tmux= module's raw =+tmux= passthrough to send a single
 key to the active tmux pane.

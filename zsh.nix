@@ -171,6 +171,21 @@
 
       # Shell functions
       mcd() { mkdir "$1" && cd "$1"; }
+      fbat() {
+        if (( $# != 1 )); then
+          printf 'Usage: fbat <filename-pattern>\n' >&2
+          return 2
+        fi
+
+        local matches
+        matches=$(find . -type f -name "$1" -print0) || return
+        if [[ -z $matches ]]; then
+          printf 'fbat: no files matching %s\n' "$1" >&2
+          return 1
+        fi
+
+        command bat -- "''${(@0)matches%$'\0'}"
+      }
       pman() {
         for name in "$@"; do
           man -t "$name" | pstopdf -i

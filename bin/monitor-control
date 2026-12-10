@@ -8,7 +8,7 @@ set -euo pipefail
 # A DDC/CI power-off keeps the HDMI link up, which is invisible to Hyprland, so
 # we also enable/disable the Hyprland output explicitly.
 #
-# Usage: monitor-control <on|off|toggle|status>
+# Usage: monitor-control <on|off|toggle|sync|status>
 
 MFG="BOE"
 MODEL="J560T09"
@@ -19,7 +19,7 @@ HYPR_ON_POS="-2560x560"
 HYPR_ON_SCALE="1"
 
 usage() {
-  echo "Usage: monitor-control <on|off|toggle|status>" >&2
+  echo "Usage: monitor-control <on|off|toggle|sync|status>" >&2
   exit 2
 }
 
@@ -38,20 +38,42 @@ is_on() {
   [ "$(read_power)" = "x01" ]
 }
 
-power_on() {
-  ddcutil setvcp D6 0x01 --mfg "$MFG" --model "$MODEL"
+# Enable the Hyprland output (does not touch DDC/CI power).
+hypr_enable() {
   hyprctl_if_running eval "hl.monitor({ output = '${HYPR_OUTPUT}', mode = '${HYPR_ON_MODE}', position = '${HYPR_ON_POS}', scale = '${HYPR_ON_SCALE}' })"
 }
 
-power_off() {
+# Disable the Hyprland output (does not touch DDC/CI power).
+hypr_disable() {
   hyprctl_if_running eval "hl.monitor({ output = '${HYPR_OUTPUT}', disabled = true })"
+}
+
+power_on() {
+  ddcutil setvcp D6 0x01 --mfg "$MFG" --model "$MODEL"
+  hypr_enable
+}
+
+power_off() {
+  hypr_disable
   ddcutil setvcp D6 0x05 --mfg "$MFG" --model "$MODEL"
+}
+
+# Reconcile the Hyprland output state with the panel's actual power state,
+# without changing it. Used on Hyprland start/reload so a powered-off panel
+# isn't re-enabled by the static monitor rule in hyprland.lua.
+sync() {
+  if is_on; then
+    hypr_enable
+  else
+    hypr_disable
+  fi
 }
 
 case "${1:-}" in
   on)     power_on ;;
   off)    power_off ;;
   toggle) if is_on; then power_off; else power_on; fi ;;
+  sync)   sync ;;
   status)
     case "$(read_power)" in
       x01)     echo "on" ;;

@@ -6,7 +6,7 @@
 -- Monitors
 -- ---------------------------
 hl.monitor({ output = "DP-1", mode = "preferred", position = "auto", scale = "1" })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "-2560x560", scale = "1" })
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "-2560x560", scale = "1", disabled = true })  -- off by default; monitor-control enables it
 
 -- ---------------------------
 -- hyprexpo plugin (overview)
@@ -62,6 +62,13 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type image --watch cliphist store")  -- Stores only image data
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("hyprlauncher -d")
+    hl.exec_cmd("~/.local/bin/monitor-control sync")  -- reconcile portable-monitor state with DDC power
+end)
+
+-- Re-sync the portable monitor after a config reload (a reload would otherwise
+-- re-enable the HDMI-A-1 output even while the panel is powered off).
+hl.on("config.reloaded", function()
+    hl.exec_cmd("~/.local/bin/monitor-control sync")
 end)
 
 -- ---------------------------

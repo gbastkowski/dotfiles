@@ -23,7 +23,7 @@ let
   # 
   # The keyring auto-unlocks at login via PAM, so this runs non-interactively.
   presetSshKey = pkgs.writeShellScript "gpg-preset-ssh-key" ''
-    keygrip="24037899069D1AF3B7E8C55AF71D82C08A71069F"
+    keygrip="8746D6193A2D8B515910C1686EB30068DB189BE3"
     for _ in $(seq 1 30); do
       passphrase="$(timeout 5 /usr/bin/secret-tool lookup service ssh-passphrase account gitlab 2>/dev/null || true)"
       if [ -n "$passphrase" ]; then

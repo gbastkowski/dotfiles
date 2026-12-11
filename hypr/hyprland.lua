@@ -34,15 +34,16 @@ if hl.plugin.hyprbars then
     hl.config({
         plugin = {
             hyprbars = {
-                bar_height = 20,
+                bar_height = 30,
                 bar_color = "rgba(161411ff)",
                 col = { text = "rgba(f3efe5ff)" },
-                bar_text_size = 10,
+                bar_text_size = 16,
                 bar_text_font = "Ubuntu Nerd Font",
                 bar_text_align = "left",
                 bar_buttons_alignment = "right",
                 bar_padding = 8,
                 bar_button_padding = 5,
+                bar_precedence_over_border = true,
             },
         },
     })
@@ -51,16 +52,16 @@ if hl.plugin.hyprbars then
     hl.plugin.hyprbars.add_button({  -- close
         bg_color = "rgba(ff3d00ff)",
         fg_color = "rgba(ffffffff)",
-        size = 12,
+        size = 16,
         icon = "󰅖",
-        action = "hyprctl dispatch killactive",
+        action = [[hyprctl dispatch 'hl.dsp.window.close()']],
     })
     hl.plugin.hyprbars.add_button({  -- toggle floating
         bg_color = "rgba(00000000)",
         fg_color = "rgba(f3efe5ff)",
-        size = 12,
+        size = 16,
         icon = "",
-        action = "hyprctl dispatch togglefloating",
+        action = [[hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })']],
     })
 
     -- Hide the bar on tiled windows so only floating windows get a title bar.

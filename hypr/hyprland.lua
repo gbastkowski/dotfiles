@@ -27,6 +27,52 @@ if hl.plugin.hyprexpo then
 end
 
 -- ---------------------------
+-- hyprbars plugin (title bars for floating windows)
+-- ---------------------------
+-- One-time install:  hyprpm update && hyprpm add https://github.com/hyprwm/hyprland-plugins && hyprpm enable hyprbars
+if hl.plugin.hyprbars then
+    hl.config({
+        plugin = {
+            hyprbars = {
+                bar_height = 20,
+                bar_color = "rgba(161411ff)",
+                col = { text = "rgba(f3efe5ff)" },
+                bar_text_size = 10,
+                bar_text_font = "Ubuntu Nerd Font",
+                bar_text_align = "left",
+                bar_buttons_alignment = "right",
+                bar_padding = 8,
+                bar_button_padding = 5,
+            },
+        },
+    })
+
+    -- Buttons (added right-to-left)
+    hl.plugin.hyprbars.add_button({  -- close
+        bg_color = "rgba(ff3d00ff)",
+        fg_color = "rgba(ffffffff)",
+        size = 12,
+        icon = "󰅖",
+        action = "hyprctl dispatch killactive",
+    })
+    hl.plugin.hyprbars.add_button({  -- toggle floating
+        bg_color = "rgba(00000000)",
+        fg_color = "rgba(f3efe5ff)",
+        size = 12,
+        icon = "",
+        action = "hyprctl dispatch togglefloating",
+    })
+
+    -- Hide the bar on tiled windows so only floating windows get a title bar.
+    -- The float matcher is dynamic: toggling float updates the bar live.
+    hl.window_rule({
+        name = "hyprbars-floating-only",
+        match = { float = false },
+        ["hyprbars:no_bar"] = true,
+    })
+end
+
+-- ---------------------------
 -- Programs
 -- ---------------------------
 local browser      = "firefox"

@@ -1,3 +1,5 @@
+//@ pragma IconTheme Papirus
+
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
@@ -636,8 +638,8 @@ Scope {
       if (!cls) return "";
       var e = DesktopEntries.byId(cls);
       if (!e) e = DesktopEntries.heuristicLookup(cls);
-      if (e && e.icon) return Quickshell.iconPath(e.icon, true);
-      return "";
+      var icon = (e && e.icon) ? e.icon : cls;
+      return Quickshell.iconPath(icon, true);
     }
 
     function rebuild() {
@@ -684,7 +686,7 @@ Scope {
       var w = wins[selected];
       active = false;
       if (w && w.address)
-        Quickshell.execDetached(["hyprctl", "dispatch", "focuswindow", "address:0x" + w.address]);
+        Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.focus({ window = 'address:0x" + w.address + "' })"]);
       visible = false;
     }
     function cancel() { active = false; visible = false; }

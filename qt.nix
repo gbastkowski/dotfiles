@@ -12,7 +12,7 @@ in
     [Appearance]
     color_scheme_path=${home}/.config/qt6ct/colors/gb-brand.conf
     custom_palette=true
-    icon_theme=gnome
+    icon_theme=Papirus
     standard_dialogs=gtk3
     style=Adwaita-Dark
 
@@ -40,7 +40,7 @@ in
     [Appearance]
     color_scheme_path=${home}/.config/qt5ct/colors/gb-brand.conf
     custom_palette=true
-    icon_theme=gnome
+    icon_theme=Papirus
     standard_dialogs=gtk3
     style=Fusion
 

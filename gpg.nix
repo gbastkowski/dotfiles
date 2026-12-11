@@ -39,10 +39,10 @@ in
   services.gpg-agent = {
     enable = true;
     enableSshSupport = true;
-    defaultCacheTtl = 86400;
-    maxCacheTtl = 86400;
-    defaultCacheTtlSsh = 86400;
-    maxCacheTtlSsh = 86400;
+    defaultCacheTtl = 2592000;
+    maxCacheTtl = 2592000;
+    defaultCacheTtlSsh = 2592000;
+    maxCacheTtlSsh = 2592000;
 
     # macOS keeps its native prompt; Linux routes through the wrapper above.
     pinentry.package = if pkgs.stdenv.isDarwin then pkgs.pinentry_mac else null;

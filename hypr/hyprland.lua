@@ -150,7 +150,7 @@ hl.config({
         border_size = 3,
         resize_on_border = true,
         col = {
-            active_border = { colors = { "rgba(ff3d00ff)", "rgba(ff3d0033)", "rgba(ff3d0033)", "rgba(ff3d00ff)" }, angle = 35 },
+            active_border = { colors = { "rgba(ff3d00ff)", "rgba(ff3d0033)", "rgba(ff3d0033)", "rgba(ff3d0033)", "rgba(ff3d0033)", "rgba(ff3d00ff)" }, angle = 35 },
             inactive_border = "rgba(514b44ff)",
         },
         layout = "dwindle",
@@ -169,6 +169,7 @@ hl.config({ cursor = { inactive_timeout = 3, persistent_warps = true } })
 hl.config({
     decoration = {
         rounding = 1,
+        shadow = { enabled = true, range = 12, render_power = 3, color = "rgba(1a1a1aee)" },
         blur = { enabled = true, size = 3, passes = 1 },
         active_opacity = 1,
         inactive_opacity = 1,
@@ -185,7 +186,7 @@ hl.curve("myBezier", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
 hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "myBezier" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "default", style = "popin 80%" })
 hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "default" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 3, bezier = "default" })
+hl.animation({ leaf = "borderangle", enabled = true, speed = 1, bezier = "default" })
 hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "default" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "default" })
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5, bezier = "default", style = "fade" })

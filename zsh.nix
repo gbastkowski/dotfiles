@@ -141,6 +141,10 @@
       fi
 
       # PATH additions
+      # Mammouth Code's installer checks PATH before editing shell startup files.
+      # Keep its install directory on PATH so it leaves Home Manager's zsh config alone.
+      path_prepend "$HOME/.mammouth/bin"
+
       # Front the nix-profile bin so GNU coreutils (readlink -e, etc.) win
       # over the BSD /usr/bin variants; home-manager's activation cleanup
       # subscript inherits this and otherwise crashes on `readlink -e`.

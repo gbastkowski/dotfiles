@@ -146,12 +146,12 @@ hl.config({
 hl.config({
     general = {
         gaps_in = 2,
-        gaps_out = 0,
+        gaps_out = { top = 4 },  -- top gap: space between the quickshell bar and tiled windows
         border_size = 3,
         resize_on_border = true,
         col = {
             active_border = { colors = { "rgba(ff3d00ff)", "rgba(ff3d0033)", "rgba(ff3d0033)", "rgba(ff3d0033)", "rgba(ff3d0033)", "rgba(ff3d00ff)" }, angle = 35 },
-            inactive_border = "rgba(514b44ff)",
+            inactive_border = "rgba(514b4400)",
         },
         layout = "dwindle",
         allow_tearing = false,

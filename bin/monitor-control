@@ -39,8 +39,12 @@ is_on() {
 }
 
 # Enable the Hyprland output (does not touch DDC/CI power).
+# `disabled = false` is required: hyprland.lua registers this output with
+# disabled = true, and in the 0.57 Lua API a runtime hl.monitor() call that
+# omits `disabled` leaves that state in place (the old `keyword monitor`
+# syntax implied enabled). Without it the output stays disabled.
 hypr_enable() {
-  hyprctl_if_running eval "hl.monitor({ output = '${HYPR_OUTPUT}', mode = '${HYPR_ON_MODE}', position = '${HYPR_ON_POS}', scale = '${HYPR_ON_SCALE}' })"
+  hyprctl_if_running eval "hl.monitor({ output = '${HYPR_OUTPUT}', mode = '${HYPR_ON_MODE}', position = '${HYPR_ON_POS}', scale = '${HYPR_ON_SCALE}', disabled = false })"
 }
 
 # Disable the Hyprland output (does not touch DDC/CI power).

@@ -58,7 +58,7 @@ Scope {
       }
 
       implicitHeight: 40
-      color: Qt.rgba(44 / 255, 46 / 255, 43 / 255, 1.0)
+      color: Qt.rgba(44 / 255, 46 / 255, 43 / 255, 0.62)
 
       // Far left: power menu button (matches waybar `custom/shutdown`).
       Rectangle {

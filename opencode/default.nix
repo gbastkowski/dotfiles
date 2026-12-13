@@ -6,6 +6,11 @@ let
   # Read the basic-auth password from pass at start time, then exec the
   # server. A login shell gives pass/gpg-agent the environment they need.
   serveScript = pkgs.writeShellScript "opencode-serve" ''
+    if [ -r "$HOME/.private" ]; then
+      set -a
+      . "$HOME/.private"
+      set +a
+    fi
     export OPENCODE_SERVER_PASSWORD="$(${pkgs.pass}/bin/pass show private/opencode/server-password)"
     exec ${opencode} serve --hostname ${host} --port ${port}
   '';

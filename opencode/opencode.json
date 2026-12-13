@@ -72,6 +72,24 @@
       "enabled": true
     }
   },
+  "providers": {
+    "mammouth": {
+      "name": "Mammouth",
+      "env": ["MAMMOUTH_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.mammouth.ai/v1"
+      },
+      "models": {
+        "mammouth-recommended": {
+          "name": "Mammouth Recommended",
+          "capabilities": {
+            "tools": true
+          }
+        }
+      }
+    }
+  },
   "provider": {
     "ollama": {
       "npm": "@ai-sdk/openai-compatible",

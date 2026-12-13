@@ -99,7 +99,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 -- ---------------------------
 hl.on("hyprland.start", function()
     hl.exec_cmd("quickshell")
-    hl.exec_cmd([[sh -lc 'hyprpaper >/tmp/hyprpaper.log 2>&1 & sleep 1; hyprctl hyprpaper wallpaper "DP-1,$HOME/Pictures/wallpapers/wallhaven-731jg9.png"; hyprctl hyprpaper wallpaper "HDMI-A-1,$HOME/Pictures/wallpapers/wallhaven-731jg9.png"']])
+    hl.exec_cmd([[sh -lc 'hyprpaper >/tmp/hyprpaper.log 2>&1 & sleep 1; hyprctl hyprpaper wallpaper "DP-1,$HOME/Pictures/wallpapers/digital-abstract-fractals-zw.jpg"; hyprctl hyprpaper wallpaper "HDMI-A-1,$HOME/Pictures/wallpapers/digital-abstract-fractals-zw.jpg"']])
     hl.exec_cmd("hypridle")
     hl.exec_cmd("hyprpm reload -n")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")

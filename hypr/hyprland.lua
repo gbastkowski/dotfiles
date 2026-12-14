@@ -304,6 +304,13 @@ hl.bind(mainMod .. " + CTRL + 2", hl.dsp.window.move({ workspace = 2, follow = f
 hl.bind(mainMod .. " + CTRL + 3", hl.dsp.window.move({ workspace = 3, follow = false }))
 hl.bind(mainMod .. " + CTRL + 4", hl.dsp.window.move({ workspace = 4, follow = false }))
 
+-- The portable monitor's named workspace ("Status" on HDMI-A-1). Mirrors the
+-- 1-4 scheme above: ALT goes there, SHIFT sends the window and follows, CTRL
+-- sends it silently.
+hl.bind(mainMod .. " + ALT + 0", hl.dsp.focus({ workspace = "name:Status" }))
+hl.bind(mainMod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = "name:Status" }))
+hl.bind(mainMod .. " + CTRL + 0", hl.dsp.window.move({ workspace = "name:Status", follow = false }))
+
 -- Swap active workspaces between the current and next monitor
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.workspace.swap_monitors({ monitor1 = "current", monitor2 = "+1" }))
 

@@ -1,7 +1,7 @@
 { lib, ... }:
 {
   # Keep ~/.agents/skills and its lockfile writable by the skills CLI.
-  # OpenCode reads this shared directory; Claude Code gets skill symlinks.
+  # OmO and OpenCode read this shared directory; Claude Code gets a find-skills symlink.
   home.activation.agentSkills =
     lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       # Keep npx and its node interpreter on PATH without changing activation's PATH.
@@ -13,6 +13,9 @@
         run env PATH="$skills_path" "$npx_bin" --yes skills add vercel-labs/skills \
           -g -a claude-code opencode --skill find-skills -y \
           || echo "failed to install find-skills" >&2
+        run env PATH="$skills_path" "$npx_bin" --yes skills add mattpocock/skills \
+          -g -a opencode --skill '*' -y \
+          || echo "failed to install mattpocock/skills" >&2
       fi
     '';
 }

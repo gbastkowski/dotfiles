@@ -3,15 +3,12 @@
   "model": "openai/gpt-6.2-sol",
   "small_model": "openai/gpt-6.1-terra",
   "skills": [
-    "~/git/dsp-mdb/ai-tooling/jira-assistant-claude-plugin/skills"
+    "~/git/ista-express/shared/developers/gunnar.bastkowski/jira-assistant/skills"
   ],
   "instructions": [
     "AGENTS.md",
     "CONTRIBUTING.md",
     "docs/guidelines.md"
-  ],
-  "plugin": [
-    "oh-my-openagent@latest"
   ],
   "formatter": {
     "scalafmt": {

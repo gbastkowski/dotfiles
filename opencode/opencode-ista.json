@@ -98,35 +98,21 @@
       }
     }
   },
-  "provider": {
-  },
-  "enabled_providers": ["openai"],
-  "disabled_providers": [
-    "opencode",
-    "opencode-go"
-  ],
-  "experimental": {
-    "policies": [
-      {
-        "effect": "deny",
-        "action": "provider.use",
-        "resource": "*"
-      },
-      {
-        "effect": "allow",
-        "action": "provider.use",
-        "resource": "openai"
-      },
-      {
-        "effect": "deny",
-        "action": "provider.use",
-        "resource": "opencode"
-      },
-      {
-        "effect": "deny",
-        "action": "provider.use",
-        "resource": "opencode-go"
-      }
-    ]
-  }
+  "policies": [
+    {
+      "effect": "deny",
+      "action": "provider.use",
+      "resource": "*"
+    },
+    {
+      "effect": "allow",
+      "action": "provider.use",
+      "resource": "openai"
+    },
+    {
+      "effect": "allow",
+      "action": "provider.use",
+      "resource": "github-copilot"
+    }
+  ]
 }

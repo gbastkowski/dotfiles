@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seed ista's OmO Native defaults without storing the API key."""
+"""Merge Home Manager's settings into OmO Native's writable configuration."""
 
 import json
 import os
@@ -8,20 +8,7 @@ import sys
 import tempfile
 
 
-def configure(agent_dir, key_command):
-    agent_dir = Path(agent_dir)
-    if (agent_dir / "settings.jsonc").exists():
-        raise ValueError("settings.jsonc overrides settings.json; reconcile it first")
-
-    updates = {
-        "settings.json": {
-            "defaultProvider": "openai",
-            "defaultModel": "gpt-6.1-sol",
-        },
-        "auth.json": {
-            "openai": {"type": "api_key", "key": key_command},
-        },
-    }
+def merge_config(agent_dir, updates):
     pending = []
     # Validate both files before modifying either.
     for name, values in updates.items():
@@ -30,6 +17,11 @@ def configure(agent_dir, key_command):
         if not isinstance(current, dict):
             raise ValueError(f"{path} must contain a JSON object")
         merged = {**current, **values}
+        if name == "mcp.json":
+            servers = current.get("mcpServers", {})
+            if not isinstance(servers, dict):
+                raise ValueError(f"{path}: mcpServers must be a JSON object")
+            merged["mcpServers"] = {**servers, **values["mcpServers"]}
         if merged != current:
             pending.append((path, merged))
 
@@ -46,5 +38,29 @@ def configure(agent_dir, key_command):
                 os.unlink(temporary)
 
 
+def configure(agent_dir, key_command):
+    agent_dir = Path(agent_dir)
+    if (agent_dir / "settings.jsonc").exists():
+        raise ValueError("settings.jsonc overrides settings.json; reconcile it first")
+
+    merge_config(
+        agent_dir,
+        {
+            "settings.json": {
+                "defaultProvider": "openai",
+                "defaultModel": "gpt-6.1-sol",
+            },
+            "auth.json": {
+                "openai": {"type": "api_key", "key": key_command},
+            },
+        },
+    )
+
+
 if __name__ == "__main__":
-    configure(*sys.argv[1:])
+    if sys.argv[1] == "mcp":
+        merge_config(
+            Path(sys.argv[2]), {"mcp.json": {"mcpServers": json.loads(sys.argv[3])}}
+        )
+    else:
+        configure(*sys.argv[1:])

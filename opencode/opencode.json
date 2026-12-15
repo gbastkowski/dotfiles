@@ -31,15 +31,6 @@
     }
   },
   "mcp": {
-    "latex": {
-      "type": "local",
-      "enabled": true,
-      "command": [
-        "npx",
-        "-y",
-        "github:gbastkowski/mcp-latex"
-      ]
-    },
     "hyprland": {
       "type": "local",
       "enabled": true,
@@ -52,14 +43,6 @@
       "type": "remote",
       "url": "http://localhost:8000/mcp",
       "enabled": true
-    },
-    "dotfiles": {
-      "type": "local",
-      "enabled": true,
-      "command": [
-        "node",
-        "{env:HOME}/git/gbastkowski/dotfiles/mcp/dist/index.js"
-      ]
     },
     "blender": {
       "type": "remote",

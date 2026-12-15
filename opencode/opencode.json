@@ -88,12 +88,6 @@
           "cost": { "input": 0.1, "output": 0.5 },
           "capabilities": { "tools": true }
         },
-        "gpt-6.1-sol": {
-          "name": "GPT-6.1 Sol",
-          "limit": { "context": 1050000, "output": 128000 },
-          "cost": { "input": 2, "output": 10 },
-          "capabilities": { "tools": true }
-        },
         "gpt-6.2-sol": {
           "name": "GPT-6.2 Sol",
           "limit": { "context": 922000, "output": 128000 },
@@ -106,82 +100,16 @@
           "cost": { "input": 8, "output": 40 },
           "capabilities": { "tools": true }
         },
-        "gpt-5.6-luna": {
-          "name": "GPT-5.6 Luna",
-          "limit": { "context": 1050000, "output": 128000 },
-          "cost": { "input": 0.2, "output": 1.2 },
-          "capabilities": { "tools": true }
-        },
-        "gpt-5.6-terra": {
-          "name": "GPT-5.6 Terra",
-          "limit": { "context": 1050000, "output": 128000 },
-          "cost": { "input": 2, "output": 12 },
-          "capabilities": { "tools": true }
-        },
-        "gpt-5.6-sol": {
-          "name": "GPT-5.6 Sol",
-          "limit": { "context": 1050000, "output": 128000 },
-          "cost": { "input": 5, "output": 30 },
-          "capabilities": { "tools": true }
-        },
-        "gpt-5.5": {
-          "name": "GPT-5.5",
-          "limit": { "context": 1050000, "output": 128000 },
-          "cost": { "input": 5, "output": 30 },
-          "capabilities": { "tools": true }
-        },
-        "gpt-5.4": {
-          "name": "GPT-5.4",
-          "limit": { "context": 922000, "output": 128000 },
-          "cost": { "input": 2.5, "output": 15 },
-          "capabilities": { "tools": true }
-        },
-        "gpt-5.3-codex": {
-          "name": "GPT-5.3 Codex",
-          "limit": { "context": 272000, "output": 128000 },
-          "cost": { "input": 1.75, "output": 14 },
-          "capabilities": { "tools": true }
-        },
         "deepseek-v4-pro": {
           "name": "DeepSeek V4 Pro",
           "limit": { "context": 1048576, "output": 384000 },
           "cost": { "input": 1.32, "output": 3.96 },
           "capabilities": { "tools": true }
         },
-        "deepseek-v4.1-flash": {
-          "name": "DeepSeek V4.1 Flash",
-          "limit": { "context": 1048576, "output": 1048576 },
-          "cost": { "input": 0.22, "output": 0.66 },
-          "capabilities": { "tools": true }
-        },
-        "glm-5.3": {
-          "name": "GLM 5.3",
-          "limit": { "context": 1048576, "output": 131072 },
-          "cost": { "input": 1.4, "output": 4.4 },
-          "capabilities": { "tools": true }
-        },
         "glm-5.3-flash": {
           "name": "GLM 5.3 Flash",
           "limit": { "context": 1048576, "output": 128000 },
           "cost": { "input": 0.15, "output": 0.5 },
-          "capabilities": { "tools": true }
-        },
-        "gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": { "context": 1048576, "output": 65536 },
-          "cost": { "input": 4, "output": 20 },
-          "capabilities": { "tools": true }
-        },
-        "gemini-4-carbon": {
-          "name": "Gemini 4 Carbon",
-          "limit": { "context": 1048576, "output": 65536 },
-          "cost": { "input": 4, "output": 20 },
-          "capabilities": { "tools": true }
-        },
-        "gemini-4-neon": {
-          "name": "Gemini 4 Neon",
-          "limit": { "context": 1048576, "output": 65536 },
-          "cost": { "input": 3, "output": 15 },
           "capabilities": { "tools": true }
         },
         "gemini-4-hydrogen": {
@@ -194,52 +122,6 @@
           "name": "Kimi K3.1 Pro",
           "limit": { "context": 1048576, "output": 943718 },
           "cost": { "input": 2, "output": 10 },
-          "capabilities": { "tools": true }
-        },
-        "kimi-k3.1-pro-highspeed": {
-          "name": "Kimi K3.1 Pro Highspeed",
-          "limit": { "context": 1048576, "output": 943718 },
-          "cost": { "input": 4, "output": 20 },
-          "capabilities": { "tools": true }
-        },
-        "kimi-k3-fast": {
-          "name": "Kimi K3 Fast",
-          "limit": { "context": 1048576, "output": 1048576 },
-          "cost": { "input": 4.5, "output": 22.5 },
-          "capabilities": { "tools": true }
-        },
-        "qwen3.8-27b": {
-          "name": "Qwen 3.8 27B",
-          "limit": { "context": 262144, "output": 235929 },
-          "cost": { "input": 0.2, "output": 2.5 },
-          "capabilities": { "tools": true }
-        },
-        "qwen3-coder": {
-          "name": "Qwen 3 Coder",
-          "capabilities": { "tools": true }
-        },
-        "kimi-k2.7-code": {
-          "name": "Kimi K2.7 Code",
-          "limit": { "context": 262144, "output": 262144 },
-          "cost": { "input": 0.75, "output": 3.5 },
-          "capabilities": { "tools": true }
-        },
-        "mistral-large-4": {
-          "name": "Mistral Large 4",
-          "limit": { "context": 524288, "output": 262144 },
-          "cost": { "input": 1.36, "output": 4.18 },
-          "capabilities": { "tools": true }
-        },
-        "grok-4.7": {
-          "name": "Grok 4.7",
-          "limit": { "context": 500000, "output": 500000 },
-          "cost": { "input": 2, "output": 6 },
-          "capabilities": { "tools": true }
-        },
-        "muse-spark-open": {
-          "name": "Muse Spark Open",
-          "limit": { "context": 1048576, "output": 943718 },
-          "cost": { "input": 1.25, "output": 4.25 },
           "capabilities": { "tools": true }
         }
       }

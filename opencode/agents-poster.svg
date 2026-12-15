@@ -44,7 +44,7 @@
     <text class="role"  x="8"  y="45">delegates to specialists, verifies</text>
     <text class="role"  x="8"  y="51">every step. Never breaks the loop.</text>
     <rect class="main" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="10" y="69.3">SONNET · med</text>
+    <text class="chip"  x="10" y="69.3">STANDARD</text>
     <rect class="main" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">gpt-5 · med</text>
   </g>
@@ -61,7 +61,7 @@
     <text class="role"  x="8"  y="45">simple sub-tasks. Same protocol,</text>
     <text class="role"  x="8"  y="51">smaller brain, faster budget.</text>
     <rect class="cheap" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="11" y="69.3">HAIKU · med</text>
+    <text class="chip"  x="11" y="69.3">FAST</text>
     <rect class="cheap" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">gpt-5-mini · med</text>
   </g>
@@ -78,7 +78,7 @@
     <text class="role"  x="8"  y="45">and edge cases before any plan</text>
     <text class="role"  x="8"  y="51">or code is written.</text>
     <rect class="main" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="10" y="69.3">SONNET · high</text>
+    <text class="chip"  x="10" y="69.3">STANDARD</text>
     <rect class="main" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">gpt-5 · high</text>
   </g>
@@ -95,7 +95,7 @@
     <text class="role"  x="8"  y="45">weighs architectural tradeoffs</text>
     <text class="role"  x="8"  y="51">before execution begins.</text>
     <rect class="heavy" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="11" y="69.3">OPUS · high</text>
+    <text class="chip"  x="11" y="69.3">HEAVY</text>
     <rect class="heavy" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">o3 · high</text>
   </g>
@@ -114,7 +114,7 @@
     <text class="role"  x="8"  y="45">completeness. Catches gaps and</text>
     <text class="role"  x="8"  y="51">missing context. Strictest critic.</text>
     <rect class="heavy" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="10" y="69.3">OPUS · xhigh</text>
+    <text class="chip"  x="10" y="69.3">HEAVY</text>
     <rect class="heavy" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">o3 · xhigh</text>
   </g>
@@ -131,7 +131,7 @@
     <text class="role"  x="8"  y="45">executes plans. Matches existing</text>
     <text class="role"  x="8"  y="51">patterns, keeps diff minimal.</text>
     <rect class="main" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="10" y="69.3">SONNET · med</text>
+    <text class="chip"  x="10" y="69.3">STANDARD</text>
     <rect class="main" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">gpt-5 · med</text>
   </g>
@@ -148,7 +148,7 @@
     <text class="role"  x="8"  y="45">end-to-end with thorough research</text>
     <text class="role"  x="8"  y="51">first. Own todo list, own verify.</text>
     <rect class="main" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="10" y="69.3">SONNET · med</text>
+    <text class="chip"  x="10" y="69.3">STANDARD</text>
     <rect class="main" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">gpt-5 · med</text>
   </g>
@@ -165,7 +165,7 @@
     <text class="role"  x="8"  y="45">security review, self-review after</text>
     <text class="role"  x="8"  y="51">big changes. Expensive — sparingly.</text>
     <rect class="heavy" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="11" y="69.3">OPUS · high</text>
+    <text class="chip"  x="11" y="69.3">HEAVY</text>
     <rect class="heavy" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">o3 · high</text>
   </g>
@@ -184,7 +184,7 @@
     <text class="role"  x="8"  y="45">finds references. Read-only,</text>
     <text class="role"  x="8"  y="51">fired in parallel, cheap and fast.</text>
     <rect class="cheap" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="11" y="69.3">HAIKU · med</text>
+    <text class="chip"  x="11" y="69.3">FAST</text>
     <rect class="cheap" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">gpt-5-mini · med</text>
   </g>
@@ -201,7 +201,7 @@
     <text class="role"  x="8"  y="45">unfamiliar libraries, best-practice</text>
     <text class="role"  x="8"  y="51">lookups. Runs alongside Explore.</text>
     <rect class="cheap" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="11" y="69.3">HAIKU · med</text>
+    <text class="chip"  x="11" y="69.3">FAST</text>
     <rect class="cheap" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">gpt-5-mini · med</text>
   </g>
@@ -218,7 +218,7 @@
     <text class="role"  x="8"  y="45">diagrams, UI mocks, sketches,</text>
     <text class="role"  x="8"  y="51">whiteboards. Feeds text back.</text>
     <rect class="main" x="8"  y="65" width="35" height="6" rx="1.5"/>
-    <text class="chip"  x="10" y="69.3">SONNET · high</text>
+    <text class="chip"  x="10" y="69.3">STANDARD</text>
     <rect class="main" x="46" y="65" width="42" height="6" rx="1.5"/>
     <text class="chipL" x="48" y="69.3">gpt-5 · high</text>
   </g>
@@ -230,7 +230,6 @@
     <text class="legendH" x="4" y="7">Model tiers · provider map</text>
 
     <text class="th" x="4"  y="14">TIER</text>
-    <text class="th" x="22" y="14">ANTHROPIC</text>
     <text class="th" x="40" y="14">OPENAI</text>
     <text class="th" x="55" y="14">OPEN-SRC</text>
     <text class="th" x="80" y="14">MISTRAL</text>
@@ -238,9 +237,7 @@
     <line x1="3" y1="16" x2="93" y2="16" stroke="#c9c4b5" stroke-width="0.3"/>
 
     <rect class="cheap" x="4" y="19" width="14" height="5" rx="1"/>
-    <text class="chip"  x="6" y="23">HAIKU</text>
-    <text class="td"    x="22" y="23">Haiku 4.5</text>
-    <text class="tdVar" x="22" y="26.5">variant · med</text>
+    <text class="chip"  x="6" y="23">FAST</text>
     <text class="td"    x="40" y="23">gpt-5-mini</text>
     <text class="tdVar" x="40" y="26.5">variant · med</text>
     <text class="tdM"   x="55" y="23">deepseek-flash</text>
@@ -251,9 +248,7 @@
     <line x1="3" y1="29" x2="93" y2="29" stroke="#eee" stroke-width="0.25"/>
 
     <rect class="main" x="4" y="32" width="14" height="5" rx="1"/>
-    <text class="chip" x="6" y="36">SONNET</text>
-    <text class="td"   x="22" y="36">Sonnet 4.6</text>
-    <text class="tdVar" x="22" y="39.5">variant · med/high</text>
+    <text class="chip" x="5" y="36">STANDARD</text>
     <text class="td"   x="40" y="36">gpt-5</text>
     <text class="tdVar" x="40" y="39.5">variant · med/high</text>
     <text class="tdM"  x="55" y="36">deepseek-pro</text>
@@ -264,9 +259,7 @@
     <line x1="3" y1="42" x2="93" y2="42" stroke="#eee" stroke-width="0.25"/>
 
     <rect class="heavy" x="4" y="45" width="14" height="5" rx="1"/>
-    <text class="chip"  x="7" y="49">OPUS</text>
-    <text class="td"    x="22" y="49">Opus 4.7</text>
-    <text class="tdVar" x="22" y="52.5">variant · high/xhigh</text>
+    <text class="chip"  x="6" y="49">HEAVY</text>
     <text class="td"    x="40" y="49">o3</text>
     <text class="tdVar" x="40" y="52.5">variant · high/xhigh</text>
     <text class="tdM"   x="55" y="49">glm-5.1</text>
@@ -293,7 +286,7 @@
     <text class="catAlt" x="7" y="14">a.k.a. Frontend Artisan</text>
     <text class="catD"  x="7" y="19">UI, CSS, animation, layout.</text>
     <rect class="main" x="7"  y="22" width="24" height="5" rx="1"/>
-    <text class="chip" x="9" y="25.7">SONNET · high</text>
+    <text class="chip" x="9" y="25.7">STANDARD</text>
     <rect class="main" x="33" y="22" width="24" height="5" rx="1"/>
     <text class="chipL" x="35" y="25.7">gpt-5 · high</text>
   </g>
@@ -305,7 +298,7 @@
     <text class="catAlt" x="7" y="14">a.k.a. Ultraworker</text>
     <text class="catD"  x="7" y="19">Hard logic, algorithms, arch.</text>
     <rect class="heavy" x="7"  y="22" width="24" height="5" rx="1"/>
-    <text class="chip" x="9" y="25.7">OPUS · xhigh</text>
+    <text class="chip" x="9" y="25.7">HEAVY</text>
     <rect class="heavy" x="33" y="22" width="24" height="5" rx="1"/>
     <text class="chipL" x="35" y="25.7">o3 · xhigh</text>
   </g>
@@ -317,7 +310,7 @@
     <text class="catAlt" x="7" y="14">a.k.a. Deep Agent</text>
     <text class="catD"  x="7" y="19">Autonomous research + impl.</text>
     <rect class="main" x="7"  y="22" width="24" height="5" rx="1"/>
-    <text class="chip" x="9" y="25.7">SONNET · med</text>
+    <text class="chip" x="9" y="25.7">STANDARD</text>
     <rect class="main" x="33" y="22" width="24" height="5" rx="1"/>
     <text class="chipL" x="35" y="25.7">gpt-5 · med</text>
   </g>
@@ -329,7 +322,7 @@
     <text class="catAlt" x="7" y="14">a.k.a. Sprinter</text>
     <text class="catD"  x="7" y="19">Trivial fixes, one-line edits.</text>
     <rect class="cheap" x="7"  y="22" width="24" height="5" rx="1"/>
-    <text class="chip" x="10" y="25.7">HAIKU · low</text>
+    <text class="chip" x="10" y="25.7">FAST</text>
     <rect class="cheap" x="33" y="22" width="24" height="5" rx="1"/>
     <text class="chipL" x="35" y="25.7">gpt-5-mini · low</text>
   </g>
@@ -341,7 +334,7 @@
     <text class="catAlt" x="7" y="14">a.k.a. Scribe</text>
     <text class="catD"  x="7" y="19">Docs, prose, technical text.</text>
     <rect class="main" x="7"  y="22" width="24" height="5" rx="1"/>
-    <text class="chip" x="9" y="25.7">SONNET · med</text>
+    <text class="chip" x="9" y="25.7">STANDARD</text>
     <rect class="main" x="33" y="22" width="24" height="5" rx="1"/>
     <text class="chipL" x="35" y="25.7">gpt-5 · med</text>
   </g>
@@ -353,7 +346,7 @@
     <text class="catAlt" x="7" y="14">a.k.a. Maker</text>
     <text class="catD"  x="7" y="19">Creative, unconventional work.</text>
     <rect class="heavy" x="7"  y="22" width="24" height="5" rx="1"/>
-    <text class="chip" x="10" y="25.7">OPUS · high</text>
+    <text class="chip" x="10" y="25.7">HEAVY</text>
     <rect class="heavy" x="33" y="22" width="24" height="5" rx="1"/>
     <text class="chipL" x="35" y="25.7">o3 · high</text>
   </g>

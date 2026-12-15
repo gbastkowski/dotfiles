@@ -9,7 +9,6 @@ A [[https://github.com/nix-community/home-manager][Home Manager]]-based dotfiles
 | ~config/~     | Nix configuration (~nix.conf~, enables flakes) |
 | ~bin/~        | Custom scripts deployed to ~~/.local/bin/~     |
 | ~emacs/~      | Doom Emacs configuration (~config.org~)        |
-| ~claude/~     | Global Claude Code configuration               |
 | ~kitty/~      | Kitty terminal configuration                   |
 | ~byobu/~      | Byobu configuration                            |
 | ~hypr/~       | Hyprland configuration (Arch only)             |
@@ -170,26 +169,6 @@ On another machine, before reading or editing secrets:
 
 #+BEGIN_SRC sh
   pass git pull
-#+END_SRC
-
-* GitHub MCP server (Claude Code)
-The GitHub MCP server (~https://api.githubcopilot.com/mcp/~) authenticates with a fine-grained personal access token, not OAuth — its auth server does not support dynamic client registration, so ~/mcp~ in-app auth fails.
-
-The token is kept out of the config and out of git:
-- Stored in ~password-store~ under ~github.com/mcp-token~.
-- ~zsh.nix~ exports it as ~GITHUB_MCP_PAT~ on shell start (~pass show github.com/mcp-token~).
-- ~~/.claude.json~ references it in the server's ~Authorization~ header as ~Bearer ${GITHUB_MCP_PAT}~; Claude Code expands the variable at launch.
-
-** Setup
-1. Create a fine-grained token at https://github.com/settings/tokens (Metadata read; Contents/Issues/Pull requests read or write as needed).
-2. Store it: ~pass insert -f github.com/mcp-token~.
-3. Launch Claude Code from a fresh shell so ~GITHUB_MCP_PAT~ is in the environment.
-
-** Rotating
-Replace the secret and restart Claude Code — no config change needed:
-
-#+BEGIN_SRC sh
-  pass insert -f github.com/mcp-token
 #+END_SRC
 
 * Notes

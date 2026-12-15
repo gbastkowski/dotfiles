@@ -10,13 +10,7 @@
     "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/omo.schema.json",
     "agents": {
       "sisyphus": {
-        "model": "anthropic/claude-opus-5-5",
-        "variant": "max",
-        "fallback_models": [
-          {
-            "model": "opencode-go/kimi-k3"
-          }
-        ]
+        "model": "opencode-go/kimi-k3"
       },
       "oracle": {
         "model": "google/gemini-4-argon",
@@ -27,33 +21,21 @@
             "variant": "high"
           },
           {
-            "model": "anthropic/claude-opus-5-5",
-            "variant": "max"
-          },
-          {
             "model": "opencode-go/glm-5.2"
           }
         ]
       },
       "librarian": {
-        "model": "anthropic/claude-haiku-5-5",
-        "variant": "medium",
+        "model": "opencode-go/qwen3.7-plus",
         "fallback_models": [
-          {
-            "model": "opencode-go/qwen3.7-plus"
-          },
           {
             "model": "opencode-go/minimax-m2.7"
           }
         ]
       },
       "explore": {
-        "model": "anthropic/claude-haiku-5-5",
-        "variant": "medium",
+        "model": "opencode-go/qwen3.7-plus",
         "fallback_models": [
-          {
-            "model": "opencode-go/qwen3.7-plus"
-          },
           {
             "model": "opencode-go/minimax-m2.7"
           }
@@ -63,41 +45,17 @@
         "model": "opencode-go/kimi-k3"
       },
       "prometheus": {
-        "model": "anthropic/claude-fable-5-1",
-        "variant": "high",
-        "fallback_models": [
-          {
-            "model": "anthropic/claude-opus-5-5",
-            "variant": "max"
-          },
-          {
-            "model": "opencode-go/kimi-k3",
-            "variant": "high"
-          }
-        ]
+        "model": "opencode-go/kimi-k3",
+        "variant": "high"
       },
       "metis": {
-        "model": "anthropic/claude-fable-5-1",
-        "variant": "high",
-        "fallback_models": [
-          {
-            "model": "anthropic/claude-opus-5-5",
-            "variant": "max"
-          },
-          {
-            "model": "opencode-go/kimi-k3",
-            "variant": "high"
-          }
-        ]
+        "model": "opencode-go/kimi-k3",
+        "variant": "high"
       },
       "momus": {
-        "model": "anthropic/claude-opus-5-5",
-        "variant": "max",
+        "model": "google/gemini-4-argon",
+        "variant": "high",
         "fallback_models": [
-          {
-            "model": "google/gemini-4-argon",
-            "variant": "high"
-          },
           {
             "model": "google/gemini-3.1-pro-preview",
             "variant": "high"
@@ -108,11 +66,8 @@
         ]
       },
       "atlas": {
-        "model": "anthropic/claude-sonnet-5",
+        "model": "opencode-go/kimi-k3",
         "fallback_models": [
-          {
-            "model": "opencode-go/kimi-k3"
-          },
           {
             "model": "opencode-go/minimax-m3"
           },
@@ -122,11 +77,8 @@
         ]
       },
       "sisyphus-junior": {
-        "model": "anthropic/claude-sonnet-5",
+        "model": "opencode-go/kimi-k3",
         "fallback_models": [
-          {
-            "model": "opencode-go/kimi-k3"
-          },
           {
             "model": "opencode-go/minimax-m3"
           },
@@ -141,14 +93,6 @@
         "model": "google/gemini-4-argon",
         "variant": "low",
         "fallback_models": [
-          {
-            "model": "anthropic/claude-fable-5-1",
-            "variant": "high"
-          },
-          {
-            "model": "anthropic/claude-opus-5-5",
-            "variant": "max"
-          },
           {
             "model": "opencode-go/kimi-k3",
             "variant": "high"
@@ -165,27 +109,13 @@
         "model": "openai/gpt-6.1-sol"
       },
       "artistry": {
-        "model": "anthropic/claude-fable-5-1",
-        "variant": "high",
-        "fallback_models": [
-          {
-            "model": "anthropic/claude-opus-5-5",
-            "variant": "max"
-          },
-          {
-            "model": "opencode-go/kimi-k3",
-            "variant": "high"
-          }
-        ]
+        "model": "opencode-go/kimi-k3",
+        "variant": "high"
       },
       "quick": {
-        "model": "anthropic/claude-haiku-5-5",
-        "variant": "medium",
+        "model": "opencode-go/minimax-m3",
+        "variant": "high",
         "fallback_models": [
-          {
-            "model": "opencode-go/minimax-m3",
-            "variant": "high"
-          },
           {
             "model": "opencode-go/minimax-m2.7",
             "variant": "high"
@@ -193,12 +123,8 @@
         ]
       },
       "unspecified-low": {
-        "model": "anthropic/claude-sonnet-5-5",
-        "variant": "medium",
+        "model": "opencode-go/mimo-v2.6-pro",
         "fallback_models": [
-          {
-            "model": "opencode-go/mimo-v2.6-pro"
-          },
           {
             "model": "opencode-go/grok-4.7",
             "variant": "high"
@@ -206,10 +132,6 @@
           {
             "model": "opencode-go/glm-5.3",
             "variant": "high"
-          },
-          {
-            "model": "anthropic/claude-sonnet-5",
-            "variant": "low"
           },
           {
             "model": "opencode-go/deepseek-v4-pro",
@@ -221,12 +143,8 @@
         ]
       },
       "unspecified-high": {
-        "model": "anthropic/claude-sonnet-5-5",
-        "variant": "medium",
+        "model": "opencode-go/mimo-v2.6-pro",
         "fallback_models": [
-          {
-            "model": "opencode-go/mimo-v2.6-pro"
-          },
           {
             "model": "opencode-go/grok-4.7",
             "variant": "high"
@@ -234,10 +152,6 @@
           {
             "model": "opencode-go/glm-5.3",
             "variant": "high"
-          },
-          {
-            "model": "anthropic/claude-sonnet-5",
-            "variant": "low"
           },
           {
             "model": "opencode-go/deepseek-v4-pro",
@@ -250,17 +164,7 @@
       },
       "writing": {
         "model": "google/gemini-4-argon",
-        "variant": "low",
-        "fallback_models": [
-          {
-            "model": "anthropic/claude-opus-5-5",
-            "variant": "low"
-          },
-          {
-            "model": "anthropic/claude-opus-4-6",
-            "variant": "max"
-          }
-        ]
+        "variant": "low"
       }
     }
   }

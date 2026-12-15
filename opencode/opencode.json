@@ -3,12 +3,8 @@
   "model": "opencode-go/deepseek-v4-pro",
   "small_model": "opencode-go/deepseek-v4-flash",
   "instructions": [
-    "CLAUDE.md",
     "CONTRIBUTING.md",
     "docs/guidelines.md"
-  ],
-  "plugin": [
-    "@khalilgharbaoui/opencode-claude-code-plugin"
   ],
   "tools": {
     "glob": false,
@@ -144,30 +140,6 @@
           "name": "GPT-5.3 Codex",
           "limit": { "context": 272000, "output": 128000 },
           "cost": { "input": 1.75, "output": 14 },
-          "capabilities": { "tools": true }
-        },
-        "claude-opus-5-5": {
-          "name": "Claude Opus 5.5",
-          "limit": { "context": 1000000, "output": 128000 },
-          "cost": { "input": 4, "output": 20 },
-          "capabilities": { "tools": true }
-        },
-        "claude-opus-5-5-fast": {
-          "name": "Claude Opus 5.5 Fast",
-          "limit": { "context": 1000000, "output": 128000 },
-          "cost": { "input": 8, "output": 40 },
-          "capabilities": { "tools": true }
-        },
-        "claude-sonnet-5-5": {
-          "name": "Claude Sonnet 5.5",
-          "limit": { "context": 1000000, "output": 128000 },
-          "cost": { "input": 2, "output": 10 },
-          "capabilities": { "tools": true }
-        },
-        "claude-haiku-5-5": {
-          "name": "Claude Haiku 5.5",
-          "limit": { "context": 1000000, "output": 128000 },
-          "cost": { "input": 0.1, "output": 0.5 },
           "capabilities": { "tools": true }
         },
         "deepseek-v4-pro": {

@@ -23,7 +23,7 @@ bash ~/git/gbastkowski/dotfiles/bin/system-upgrade.sh
 1. Host-specific OS package update:
    - macOS (deess1mac*): softwareupdate -l, brew update && brew upgrade, pipx upgrade-all
    - Arch Linux (akiko*): yay -Syu, hyprpm update (or pkg update && pkg upgrade on Android), pipx upgrade-all
-2. npm global updates: ccline, tweakcc, openspec
+2. npm global updates: OpenSpec, OmO, and gb-brand
 3. git pull --rebase origin main in the dotfiles repo; if the script itself
    was updated it re-execs itself once
 4. bin/apply.sh — home-manager switch (see the apply-dotfiles skill)

@@ -1,10 +1,9 @@
-// Keep Native's session default separate from the OpenCode plugin settings.
+// OmO Native picks the model automatically; this file only records migrations.
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/omo.schema.json",
-  "[native]": {
-    "model_profile": "github-copilot/gpt-6.1-sol"
-  },
   "_migrations": [
-    "2026-08-reasoning-unification"
+    "2026-08-reasoning-unification",
+    // Recorded without importing the retired OpenCode Go routes.
+    "2026-07-opencode-config-unification"
   ]
 }

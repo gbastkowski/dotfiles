@@ -17,7 +17,14 @@ def merge_config(agent_dir, updates):
         if not isinstance(current, dict):
             raise ValueError(f"{path} must contain a JSON object")
         merged = {**current, **values}
-        if name == "mcp.json":
+        if name == "settings.json":
+            # Drop only the startup models earlier Ista activations seeded, so
+            # OmO's recommended-model selection decides again.
+            seeded = {("openai", "gpt-6.1-sol"), ("github-copilot", "gpt-6.1-sol")}
+            if (current.get("defaultProvider"), current.get("defaultModel")) in seeded:
+                merged.pop("defaultProvider", None)
+                merged.pop("defaultModel", None)
+        elif name == "mcp.json":
             servers = current.get("mcpServers", {})
             if not isinstance(servers, dict):
                 raise ValueError(f"{path}: mcpServers must be a JSON object")
@@ -65,11 +72,9 @@ def configure(agent_dir):
     merge_config(
         agent_dir,
         {
-            "settings.json": {
-                "defaultProvider": "github-copilot",
-                "defaultModel": "gpt-6.1-sol",
-            },
-            "models.json": {"disabledProviders": ["openai"]},
+            "settings.json": {},
+            # Ista uses only GitHub Copilot.
+            "models.json": {"disabledProviders": ["openai", "opencode"]},
             "auth.json": {},
         },
     )

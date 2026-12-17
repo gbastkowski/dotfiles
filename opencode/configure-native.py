@@ -29,6 +29,8 @@ def merge_config(agent_dir, updates):
             merged["disabledProviders"] = list(
                 dict.fromkeys([*disabled, *values["disabledProviders"]])
             )
+            # OmO rejects models.json without a providers object.
+            merged.setdefault("providers", {})
         elif name == "auth.json":
             # Remove only the pass command seeded by the old Ista activation.
             entry = current.get("openai")

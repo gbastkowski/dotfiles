@@ -58,6 +58,8 @@
   # Ista-specific Copilot-only OpenCode config (override common).
   programs.opencode.settings = lib.mkForce (builtins.fromJSON (builtins.readFile ./opencode/opencode-ista.json));
   xdg.configFile."opencode/gcloud-mcp.json".source = ./opencode/gcloud-mcp.json;
+  # Applies only to OpenCode sessions under ~/git/ista-express.
+  home.file."git/ista-express/opencode.jsonc".source = ./opencode/ista-express.jsonc;
 
   # Keep the Firebase MCP project independent of the current checkout.
   home.file.".config/opencode/firebase-development/firebase.json".text = "{}";

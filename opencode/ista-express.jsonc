@@ -1,0 +1,7 @@
+// Project config for everything under ~/git/ista-express.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "~/git/ista-express/shared/developers/gunnar.bastkowski/ies-testing-skills/skills"
+  ]
+}

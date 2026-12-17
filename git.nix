@@ -91,16 +91,8 @@
       "/.aider.input.history"
       "/.aider.tags.cache.v4/"
 
-      # Claude runtime state
+      # Keep private local settings out of project commits.
       "**/.claude/settings.local.json"
-      "/.claude/"
-      "/claude/debug/"
-      "/claude/file-history/"
-      "/claude/history.jsonl"
-      "/claude/projects/"
-      "/claude/shell-snapshots/"
-      "/claude/statsig/"
-      "/claude/todos/"
 
       # oh-my-openagent (opencode) runtime state
       ".omo/"

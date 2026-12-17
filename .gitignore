@@ -11,35 +11,16 @@
 /sbt/.sbt/1.0/.bsp/
 /plover/*.log
 plover/**/site-packages/*
-/claude/.update.lock
-/claude/policy-limits.json
-# Claude Code runtime data (keep config, ignore runtime state)
-/claude/history.jsonl
-/claude/debug/
-/claude/file-history/
-/claude/plans/
-/claude/plugins/
-/claude/projects/
-/claude/session-env/
-/claude/sessions/
-/claude/shell-snapshots/
-/claude/stats-cache.json
-/claude/statsig/
-/claude/todos/
-/claude/telemetry/
-/claude/cache/
-/claude/stats-cache.json
+# Local data left by the retired Claude Code setup
+/.claude/
+/claude/
 # Codex CLI runtime state
 .codex/*
 !.codex/config.toml
 # Local logs
 logs/
-claude/backups/
-/claude/transcripts/
 /.agent-shell/
-/claude/mcp-needs-auth-cache.json
 /.opencode/plans/
 /power-menu/target/
 /mcp/node_modules/
 /mcp/dist/
-/.claude/scheduled_tasks.lock

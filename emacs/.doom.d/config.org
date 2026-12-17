@@ -53,7 +53,7 @@ Enable automatic reversion of buffers when files change on disk.
        fci-rule-color                     "#555555"
        fci-rule-width                     1)
 ;; Show the fill-column indicator only where a fill column is meaningful:
-;; code and prose buffers. Terminals (eat/vterm, incl. Claude buffers),
+;; code and prose buffers. Terminals (eat/vterm),
 ;; dired, magit, help, and other tool buffers have no fill column, so we
 ;; opt in per mode rather than enabling it globally and excluding them.
 (add-hook 'prog-mode-hook #'display-fill-column-indicator-mode)
@@ -1137,8 +1137,7 @@ Overwrites `gunnar/github-notifications-file' on each run."
   (setq visual-fill-column-center-text t
         visual-fill-column-width 110)
   :config
-  ;; While a window is resizing (e.g. the eat terminal in Claude
-  ;; buffers) both `window-width' and `window-width ... remap' can
+  ;; While a window is resizing both `window-width' and `window-width ... remap' can
   ;; momentarily be 0. In `visual-fill-column--set-margins' that makes
   ;; the `remap-scale' divisor 0.0, so `(round (/ x 0.0))' is +inf and
   ;; signals an arithmetic-overflow error that spams *Messages*. Skip

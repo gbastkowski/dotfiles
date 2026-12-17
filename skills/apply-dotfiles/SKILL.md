@@ -28,7 +28,7 @@ The -b backup flag keeps a backup generation, so the switch is reversible.
 ## When to use
 
 - After editing any *.nix module or a config file deployed via home.file
-  (e.g. opencode/, claude/, emacs/, tmux/, hypr/).
+  (e.g. opencode/, emacs/, tmux/, hypr/).
 - The user says apply the dotfiles, switch, or rebuild my config.
 
 ## Caveats

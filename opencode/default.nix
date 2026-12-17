@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   opencode = "/opt/homebrew/bin/opencode";
   host = "127.0.0.1";
@@ -31,6 +31,14 @@ in
     enable = true;
     servers = {
       emacs.url = "http://localhost:8765/mcp";
+      dotfiles = {
+        command = "node";
+        args = [ "${config.home.homeDirectory}/git/gbastkowski/dotfiles/mcp/dist/index.js" ];
+      };
+      latex = {
+        command = "npx";
+        args = [ "-y" "github:gbastkowski/mcp-latex" ];
+      };
       context7 = {
         command = "sh";
         args = [
@@ -41,6 +49,14 @@ in
     };
   };
   home.file.".omo/omo.jsonc".source = ./omo.jsonc;
+
+  # OmO reads its own writable MCP config. Merge only these shared entries.
+  home.activation.omoSharedMcp =
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run ${pkgs.python3}/bin/python3 ${./configure-native.py} mcp \
+        "''${OMO_CODING_AGENT_DIR:-$HOME/.omo/agent}" \
+        ${lib.escapeShellArg (builtins.toJSON { inherit (config.programs.mcp.servers) dotfiles latex; })}
+    '';
 
   # Custom slash commands and agents. These dirs already existed here but were
   # never linked, so opencode only ever saw its built-in commands.

@@ -24,12 +24,6 @@ toggle_exact_search = ["ctrl m"]
 keep_open = "shift"
 alternate = "alt"
 
-[keys.ai]
-clear_session = ["ctrl x"]
-copy_last_response = ["ctrl c"]
-resume_session = ["ctrl r"]
-run_last_response = ["ctrl e"]
-
 [events]
 on_activate = ""
 on_selection = ""
@@ -92,20 +86,6 @@ placeholder = "Screen/Window Picker"
 show_sub_when_single = true
 name = "xdphpicker"
 switcher_only = true
-
-[builtins.ai]
-weight = 5
-placeholder = "AI"
-name = "ai"
-icon = "help-browser"
-switcher_only = true
-
-[[builtins.ai.anthropic.prompts]]
-model = "claude-3-5-sonnet-20241022"
-temperature = 1
-max_tokens = 1_000
-label = "General Assistant"
-prompt = "You are a helpful general assistant. Keep your answers short and precise."
 
 [builtins.calc]
 require_number = true

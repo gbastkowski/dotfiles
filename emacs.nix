@@ -13,8 +13,6 @@
   home.file.".doom.d/packages.el".source = ./emacs/.doom.d/packages.el;
   home.file.".doom.d/modules/tools/ai/config.el".source = ./emacs/.doom.d/modules/tools/ai/config.el;
   home.file.".doom.d/modules/tools/ai/packages.el".source = ./emacs/.doom.d/modules/tools/ai/packages.el;
-  home.file.".doom.d/modules/tools/claude-code/config.el".source = ./emacs/.doom.d/modules/tools/claude-code/config.el;
-  home.file.".doom.d/modules/tools/claude-code/packages.el".source = ./emacs/.doom.d/modules/tools/claude-code/packages.el;
   home.file.".doom.d/modules/tools/mcp-emacs/config.el".source = ./emacs/.doom.d/modules/tools/mcp-emacs/config.el;
   home.file.".doom.d/modules/tools/mcp-emacs/packages.el".source = ./emacs/.doom.d/modules/tools/mcp-emacs/packages.el;
   home.file.".doom.d/modules/ui/window-transient/config.el".source = ./emacs/.doom.d/modules/ui/window-transient/config.el;
@@ -24,7 +22,6 @@
   home.file.".doom.d/openspec/changes/find-or-create-task-refile-function/proposal.md".source = ./emacs/.doom.d/openspec/changes/find-or-create-task-refile-function/proposal.md;
   home.file.".doom.d/openspec/changes/find-or-create-task-refile-function/specs/task-refile-to-today/spec.md".source = ./emacs/.doom.d/openspec/changes/find-or-create-task-refile-function/specs/task-refile-to-today/spec.md;
   home.file.".doom.d/openspec/changes/find-or-create-task-refile-function/tasks.md".source = ./emacs/.doom.d/openspec/changes/find-or-create-task-refile-function/tasks.md;
-  home.file.".doom.d/snippets/claude-client-mode/testsnip".source = ./emacs/.doom.d/snippets/claude-client-mode/testsnip;
   home.file.".doom.d/snippets/openai/openai.http".source = ./emacs/.doom.d/snippets/openai/openai.http;
   home.file.".doom.d/snippets/openai/openai.org".source = ./emacs/.doom.d/snippets/openai/openai.org;
   home.file.".doom.d/themes/gunnar-theme.el".source = ./emacs/.doom.d/themes/gunnar-theme.el;

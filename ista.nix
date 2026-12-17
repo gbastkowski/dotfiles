@@ -55,7 +55,7 @@
   '';
 
 
-  # Ista-specific OpenAI-only opencode config (override common)
+  # Ista-specific Copilot-only OpenCode config (override common).
   programs.opencode.settings = lib.mkForce (builtins.fromJSON (builtins.readFile ./opencode/opencode-ista.json));
   xdg.configFile."opencode/gcloud-mcp.json".source = ./opencode/gcloud-mcp.json;
 
@@ -71,7 +71,6 @@
   home.activation.omoNativeSettings =
     lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       run ${pkgs.python3}/bin/python3 ${./opencode/configure-native.py} \
-        "$HOME/.omo/agent" \
-        ${lib.escapeShellArg "!${pkgs.pass}/bin/pass show ista/openai-api-key"}
+        "''${OMO_CODING_AGENT_DIR:-$HOME/.omo/agent}"
     '';
 }

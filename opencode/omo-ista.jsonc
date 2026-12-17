@@ -2,7 +2,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/omo.schema.json",
   "[native]": {
-    "model_profile": "openai/gpt-6.1-sol"
+    "model_profile": "github-copilot/gpt-6.1-sol"
   },
   "_migrations": [
     "2026-08-reasoning-unification"

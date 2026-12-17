@@ -22,6 +22,23 @@ def merge_config(agent_dir, updates):
             if not isinstance(servers, dict):
                 raise ValueError(f"{path}: mcpServers must be a JSON object")
             merged["mcpServers"] = {**servers, **values["mcpServers"]}
+        elif name == "models.json":
+            disabled = current.get("disabledProviders", [])
+            if not isinstance(disabled, list):
+                raise ValueError(f"{path}: disabledProviders must be a JSON array")
+            merged["disabledProviders"] = list(
+                dict.fromkeys([*disabled, *values["disabledProviders"]])
+            )
+        elif name == "auth.json":
+            # Remove only the pass command seeded by the old Ista activation.
+            entry = current.get("openai")
+            key = entry.get("key") if isinstance(entry, dict) else None
+            if (
+                isinstance(key, str)
+                and key.startswith("!")
+                and key.endswith("/bin/pass show ista/openai-api-key")
+            ):
+                del merged["openai"]
         if merged != current:
             pending.append((path, merged))
 
@@ -38,7 +55,7 @@ def merge_config(agent_dir, updates):
                 os.unlink(temporary)
 
 
-def configure(agent_dir, key_command):
+def configure(agent_dir):
     agent_dir = Path(agent_dir)
     if (agent_dir / "settings.jsonc").exists():
         raise ValueError("settings.jsonc overrides settings.json; reconcile it first")
@@ -47,12 +64,11 @@ def configure(agent_dir, key_command):
         agent_dir,
         {
             "settings.json": {
-                "defaultProvider": "openai",
+                "defaultProvider": "github-copilot",
                 "defaultModel": "gpt-6.1-sol",
             },
-            "auth.json": {
-                "openai": {"type": "api_key", "key": key_command},
-            },
+            "models.json": {"disabledProviders": ["openai"]},
+            "auth.json": {},
         },
     )
 

@@ -222,6 +222,13 @@ toggle, without overloading `SPC t w'.
 (map! :leader :desc "Toggle window dedication" :n "te" #'gunnar/toggle-window-dedicated)
 #+end_src
 
+** Workspace Switching
+#+begin_src emacs-lisp
+(map! (:when (modulep! :ui workspaces)
+       "s-[" #'+workspace/switch-left
+       "s-]" #'+workspace/switch-right))
+#+end_src
+
 ** TTY Menu Bar
 Keep the menu bar disabled in terminal frames (including emacsclient -t).
 #+begin_src emacs-lisp

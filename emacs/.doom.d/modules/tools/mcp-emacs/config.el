@@ -36,7 +36,8 @@
              agent-backend-add-note-command
              agent-backend-interrupt-command
              agent-backend-quit-command
-             agent-backend-resume-command)
+             agent-backend-resume-command
+             agent-backend-explain-selection)
   :init
   (setq agent-backend-preference 'opencode)
   (map! :leader
@@ -47,6 +48,7 @@
          :desc "List conversations" "l" #'opencode-client-list-sessions
          :desc "Switch conversation" "S" #'opencode-client-switch-session
          :desc "Add note"            "n" #'agent-backend-add-note-command
+         :desc "Explain selection"   "x" #'agent-backend-explain-selection
          :desc "Interrupt turn"      "i" #'agent-backend-interrupt-command
          :desc "Resume conversation" "r" #'agent-backend-resume-command
          :desc "Quit conversation"   "q" #'agent-backend-quit-command))

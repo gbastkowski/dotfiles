@@ -42,6 +42,7 @@
   (map! :leader
         (:prefix ("A" . "AI agent")
          :desc "Start agent"         "a" #'agent-backend-start
+         :desc "Session overview"    "o" #'agent-session-overview
          :desc "Send prompt"         "s" #'opencode-client-send-prompt
          :desc "List conversations" "l" #'opencode-client-list-sessions
          :desc "Switch conversation" "S" #'opencode-client-switch-session

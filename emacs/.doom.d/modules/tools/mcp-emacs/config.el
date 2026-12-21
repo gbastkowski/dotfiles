@@ -58,6 +58,14 @@
     (set-popup-rule! "^\\*opencode" :ignore t)
     (set-popup-rule! "^\\*agent-prompt" :ignore t)))
 
+;; Desktop notification and herdr's sounds when a conversation replies or
+;; needs input.  Soft-required until a release containing it is installed.
+(after! agent-backend
+  (when (require 'agent-notify nil t)
+    (setq agent-notify-done-sound    "~/.config/herdr/sounds/done.mp3"
+          agent-notify-request-sound "~/.config/herdr/sounds/request.mp3")
+    (agent-notify-mode 1)))
+
 ;; Filing issues about mcp-emacs itself, without an assistant in the loop.
 ;; The `report_tooling_issue' MCP tool covers the assistant-driven path; these
 ;; two are for the idea that arrives mid-task, where opening a conversation to

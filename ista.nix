@@ -1,4 +1,4 @@
-{ inputs, lib, pkgs, ... }:
+{ config, inputs, lib, pkgs, ... }:
 {
   home.username = "gunnar.bastkowski";
   home.homeDirectory = "/Users/gunnar.bastkowski";
@@ -74,5 +74,11 @@
     lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       run ${pkgs.python3}/bin/python3 ${./opencode/configure-native.py} \
         "''${OMO_CODING_AGENT_DIR:-$HOME/.omo/agent}"
+      run ${pkgs.python3}/bin/python3 ${./opencode/configure-native.py} mcp \
+        "''${OMO_CODING_AGENT_DIR:-$HOME/.omo/agent}" \
+        ${lib.escapeShellArg (builtins.toJSON { inherit (config.programs.mcp.servers) miro; })}
     '';
+
+  # Miro's hosted MCP server (OAuth sign-in), for OpenCode and OmO on this host only.
+  programs.mcp.servers.miro.url = "https://mcp.miro.com/";
 }

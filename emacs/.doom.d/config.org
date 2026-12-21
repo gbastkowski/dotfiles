@@ -435,6 +435,22 @@ from https://www.emacswiki.org/emacs/CopyingWholeLines
   (setq lsp-tcp-connection-timeout 5.0))
 #+end_src
 
+***** Semgrep language server
+Semgrep's language server once hung at full CPU while refreshing rules.
+lsp-mode writes to servers synchronously, so a server that stops reading
+freezes Emacs. Give it explicit rules and limits, and keep it to the
+languages where live findings matter.
+
+#+begin_src emacs-lisp
+(after! lsp-semgrep
+  (setq lsp-semgrep-languages '("python" "javascript" "typescript" "go")
+        lsp-semgrep-scan-configuration ["p/default"]
+        lsp-semgrep-scan-max-memory 2000
+        lsp-semgrep-scan-timeout 10
+        lsp-semgrep-scan-exclude ["target" "node_modules" "dist" "build"]
+        lsp-semgrep-metrics-enabled nil))
+#+end_src
+
 
 
 * Mu4e

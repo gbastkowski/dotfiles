@@ -286,6 +286,18 @@ from https://www.emacswiki.org/emacs/CopyingWholeLines
 (map! :leader :desc "Duplicate line or region" :n "id" #'duplicate-line-or-region)
 #+END_SRC
 
+** Align
+*** Functions
+Align ~=>~ arrows (e.g. Rust match arms) without typing a regexp for ~align-regexp~.
+#+BEGIN_SRC emacs-lisp
+(defun align-arrow (beg end)
+  "Align the `=>' arrows in the region between BEG and END into one column."
+  (interactive "*r")
+  (unless (use-region-p)
+    (user-error "Select the lines whose arrows should be aligned"))
+  (align-regexp beg end "\\([[:blank:]]+\\)=>" 1 1 nil))
+#+END_SRC
+
 
 * Languages
 ** Avro
